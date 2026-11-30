@@ -89,7 +89,9 @@ export default defineConfig({
   site: SITE,
   trailingSlash: "never",
   // Folder-style output (play/index.html) so /play works on any static host, not only Cloudflare Pages.
-  build: { format: "directory" },
+  // Inline every stylesheet into the page. The two small CSS files were render-blocking requests (about 150 ms on
+  // mobile in Lighthouse), and inlining them costs ~10 KB of HTML, so the first paint no longer waits for them.
+  build: { format: "directory", inlineStylesheets: "always" },
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/404"),

@@ -6,3 +6,11 @@
 # Astro fingerprints everything in /_astro/, so it can be cached for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Images in /public are not fingerprinted, so cache them for a week rather than a year.
+/wordmark.webp
+  Cache-Control: public, max-age=604800
+/media/*
+  Cache-Control: public, max-age=604800
+/og/*
+  Cache-Control: public, max-age=604800
