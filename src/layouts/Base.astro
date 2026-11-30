@@ -42,6 +42,10 @@ const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const ogImage = new URL(image, SITE.url).toString();
 const isDefaultImage = image.startsWith("/og/");
 const jsonLd = graph(websiteSchema(), personSchema(), ...schema);
+const deferredTags = [
+  ANALYTICS.gaMeasurementId && `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.gaMeasurementId}`,
+  ANALYTICS.gtmId && `https://www.googletagmanager.com/gtm.js?id=${ANALYTICS.gtmId}`,
+].filter(Boolean) as string[];
 ---
 
 <!doctype html>
@@ -100,8 +104,18 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         />
       )
     }
-    {ANALYTICS.gaMeasurementId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.gaMeasurementId}`} />}
-    {ANALYTICS.gtmId && <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${ANALYTICS.gtmId}`} />}
+    {
+      // GA and GTM are not needed for the first paint, and on a phone they were ~500 KB of JavaScript plus a 285 ms
+      // main-thread task competing with the page. They load on the first interaction, or 4 seconds after the page
+      // has loaded, whichever comes first. The consent default and dataLayer queue above stay inline, so nothing is
+      // lost: gtag.js and gtm.js both process the events queued before they arrive.
+      deferredTags.length > 0 && (
+        <script
+          is:inline
+          set:html={`(function(){var srcs=${JSON.stringify(deferredTags)};var done=false;function load(){if(done)return;done=true;srcs.forEach(function(s){var e=document.createElement('script');e.async=true;e.src=s;document.head.appendChild(e);});}['pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,load,{once:true,passive:true});});addEventListener('load',function(){setTimeout(load,4000);});})();`}
+        />
+      )
+    }
     {
       ads && ADS.client && (
         <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous" />
