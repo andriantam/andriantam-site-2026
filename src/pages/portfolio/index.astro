@@ -212,9 +212,11 @@ const schema = [
         SOLARVEST_REELS.map((r, i) => (
           <li>
             <a class="reel-card" href={r} target="_blank" rel="noopener">
-              <span class="cat">Reel {i + 1}</span>
-              <span class="title">Watch on Instagram</span>
-              <span class="play" aria-hidden="true">↗</span>
+              <img src={`/reel-${i + 1}.jpg`} alt={`Still from Solarvest reel ${i + 1}`} width="540" height="960" loading="lazy" />
+              <span class="meta">
+                <span class="cat">Reel {i + 1}</span>
+                <span class="title">Watch on Instagram ↗</span>
+              </span>
             </a>
           </li>
         ))
@@ -300,29 +302,44 @@ const schema = [
     gap: 1rem;
   }
   .reel-card {
-    display: grid;
-    gap: 0.35rem;
-    aspect-ratio: 9 / 12;
-    align-content: space-between;
-    padding: 1.25rem;
-    border: 1px solid var(--line-strong);
+    position: relative;
+    display: block;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
     border-radius: var(--radius);
     background: var(--ink-2);
     text-decoration: none;
-    transition: border-color 0.2s;
   }
-  .reel-card:hover {
-    border-color: var(--gold);
+  .reel-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease);
+  }
+  .reel-card:hover img {
+    transform: scale(1.04);
+  }
+  .reel-card .meta {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 3rem 1rem 0.9rem;
+    background: linear-gradient(to top, rgba(11, 10, 14, 0.92), transparent);
+    display: grid;
+    gap: 0.1rem;
+  }
+  .reel-card .cat {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
   .reel-card .title {
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     line-height: 1.2;
     color: var(--text);
-  }
-  .reel-card .play {
-    font-size: 1.6rem;
-    color: var(--gold);
   }
 
   .filters {
