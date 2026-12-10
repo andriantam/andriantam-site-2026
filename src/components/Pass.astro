@@ -23,14 +23,14 @@ const CHAPTERS = [
     year: "2010",
     eyebrow: "2010 · High school",
     title: ["It started with a ", "camera."],
-    body: "I spent hours in bookshops studying how each photo was made, and shot on borrowed DSLRs until my brother bought me my first: a Canon 500D.",
+    body: "I spent hours in bookshops studying how each photo was made, then shot on borrowed DSLRs until my brother bought me a Canon 500D.",
   },
   {
     id: "uni",
     year: "2012",
     eyebrow: "2012 to 2015 · University",
     title: ["I learned how people ", "see."],
-    body: "Cognitive Science at UNIMAS: AI, neural networks and perception. Between lectures I photographed everything.",
+    body: "Cognitive Science at UNIMAS: AI, neural networks and perception. It's the root of the AI work I do now.",
   },
   {
     id: "agency",
@@ -44,21 +44,14 @@ const CHAPTERS = [
     year: "2018",
     eyebrow: "2018 to 2024 · McKinsey & Company",
     title: ["The stakes got ", "serious."],
-    body: "Six years building for banks and industry. I led 15 engineers on a bank's app that launched as the lockdown hit.",
+    body: "Six years of full-stack delivery for banks and industry. I led 15 engineers on a bank's app that launched as the lockdown hit.",
   },
   {
-    id: "toge",
-    year: "2024",
-    eyebrow: "2024 · Toge",
-    title: ["The hobby became the ", "business."],
-    body: "Official media for Autoshow Malaysia, Super GT Sepang and Tokyo Auto Salon KL. But when every frame was for money, the creativity went. So I made photography a passion again.",
-  },
-  {
-    id: "brand",
-    year: "2026",
-    eyebrow: "2025 to now · Back in a team",
-    title: ["Still hands-on, still ", "building."],
-    body: "Head of Brand at TROOPERS Singapore, and I build the tech behind it: a customer data platform, and AI video editing that turned three days into three hours.",
+    id: "now",
+    year: "2025",
+    eyebrow: "2025 to now · Applied AI",
+    title: ["Now I build with ", "AI."],
+    body: "Director of Business Development, then Head of Brand at TROOPERS Singapore. I build the tools myself: an LLM chatbot, AI video editing that cut three days to three hours, and an MCP server for SEO data.",
   },
 ];
 // The picture story, used when the 3D can't run: one photo per chapter, then contact. They stay unloaded
@@ -216,14 +209,14 @@ const cards = Object.fromEntries(
         <div class="text">
           <p class="eyebrow">Contact</p>
           <h2 id="contact-title">Let's make <em>something.</em></h2>
-          <p class="lede">I'm not taking regular photography jobs for now. If it's creative, or it's brand or tech, I'm in. Coffee's on me.</p>
+          <p class="lede">Full-stack, applied AI or MCP tools? Or just cars, cameras and coffee? Say hello. Coffee's on me.</p>
           <p class="actions">
             <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=Coffee%3F`}>Email me</a>
             <a class="btn" href={SITE.social.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
             <a class="btn" href={SITE.social.instagram} target="_blank" rel="me noopener">Instagram</a>
           </p>
           <p class="more">
-            <a href="/portfolio">Portfolio</a>
+            <a href="/portfolio">Previous work</a>
             <a href="/gallery">Gallery</a>
             <a href="/play">Play</a>
             <a href="/articles">Articles</a>

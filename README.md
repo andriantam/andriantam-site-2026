@@ -1,11 +1,11 @@
 # andriantam.com
 
-Static Astro site for Andrian Tam: photographer, software engineer and brand builder.
+Static Astro site for Andrian Tam (andriantam): full-stack software engineer focused on applied AI and MCP tools. Also a techie: cars, cameras, coffee and code.
 
 - **Home:** "The Pass", a real-time 3D scene (three.js). It opens on the night sky, where every star is a node of the atlas; scrolling brings the camera down to the car for a drive up a mountain road, one chapter and one camera angle per stretch, ending with a handbrake turn in a car park and the contact details. The road, barriers, streetlights, gates and terrain are built in code; the car is the simulator's WRX model. Falls back to a still image without WebGL, on low-memory devices and with reduced motion.
 - **Atlas:** every skill, role, project and place as a node in `src/data/graph.ts`. That one file drives the constellation, the `/atlas` pages and their links.
-- **Portfolio:** client work, clients and testimonials on one page. **Gallery:** personal albums (Flickr categories personal, travel, astro, landscape, street, film).
-- **Portfolio:** Flickr albums, fetched at build time. Web and software projects are supported but hidden (`FLAGS.showDevProjects`).
+- **Previous work** (`/portfolio`): photography and video done before the software focus, with clients and testimonials on one page. **Gallery:** personal albums (Flickr categories personal, travel, astro, landscape, street, film).
+- **Previous work:** Flickr albums, fetched at build time. Web and software projects are supported but hidden (`FLAGS.showDevProjects`).
 - **Articles:** Blogger posts, fetched at build time, with AdSense on article pages only.
 - **Resume**, **Play** (`/play`, a grid of games and apps registered in `src/data/games.ts`; the **Photographer Simulator** is at `/play/photography-simulator`), `llms.txt`, RSS, a sitemap and 301s for every old URL.
 
@@ -25,7 +25,7 @@ npm run build          # outputs dist/
 | What | File |
 |---|---|
 | Name, contact, socials, flags, ad and analytics ids | `src/config/site.ts` |
-| Services, clients, testimonials, FAQ, videos, featured albums | `src/data/content.ts` |
+| Previous work list, clients, testimonials, FAQ, videos, featured albums | `src/data/content.ts` |
 | Resume | `src/data/resume.ts` |
 | Atlas nodes and links | `src/data/graph.ts` |
 | 3D landing scene | `src/scripts/pass/scene.ts`, `src/components/Pass.astro` |

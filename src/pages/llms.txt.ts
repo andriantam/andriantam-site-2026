@@ -1,7 +1,7 @@
 // llms.txt: a plain-language summary of the site for AI assistants and answer engines.
 import type { APIRoute } from "astro";
 import { SITE } from "../config/site";
-import { SERVICES, FAQ } from "../data/content";
+import { PAST_WORK, FAQ } from "../data/content";
 import { RESUME } from "../data/resume";
 import { getArticles } from "../lib/blogger";
 import { getAlbums, CATEGORY_LABELS } from "../lib/flickr";
@@ -19,9 +19,17 @@ ${SITE.name} (${SITE.person}) is based in ${SITE.location.city}. Contact: ${SITE
 
 ${SITE.availability}
 
-## Photography and video work
+## What I do
 
-${SERVICES.filter((s) => s.title !== "Tech consulting").map((s) => `- **${s.title}**: ${s.body}`).join("\n")}
+- **Software engineering**: full-stack development, with React, Next.js and Angular. Nearly ten years of delivery for banks, financial services and industry, including six years at McKinsey & Company.
+- **Applied AI**: LLM chatbots, AI-assisted video and content workflows, and MCP (Model Context Protocol) tools that give AI assistants access to real data.
+- **Techie life**: cars, cameras, coffee and code.
+
+## Previous work
+
+Photography and video done before the software focus. This is a record of past work, not an offer.
+
+${PAST_WORK.map((s) => `- **${s.title}**: ${s.body}`).join("\n")}
 
 ## Background
 
@@ -35,9 +43,9 @@ ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 
 ## Key pages
 
-- [Home](${u("/")}): his story as a night drive up a mountain pass, from a first camera to software engineering, McKinsey, his own brand and Head of Brand, ending at the atlas
+- [Home](${u("/")}): an interactive story. A night sky of everything I do, then a drive up a mountain pass through the chapters of my career, ending with contact details
 - [Atlas](${u("/atlas")}): every skill, role, project and place, and how they connect
-- [Portfolio](${u("/portfolio")}): client work, clients and testimonials; ${albums.length} photo albums plus videography
+- [Previous work](${u("/portfolio")}): photography and video done before the software focus, with clients and testimonials; ${albums.length} photo albums plus videography
 - [Gallery](${u("/gallery")}): personal photography, with no clients or briefs
 - [Videography](${u("/portfolio/videography")})
 - [Resume](${u("/resume")})
@@ -46,7 +54,7 @@ ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 - [Photography Simulator](${u("/play/photography-simulator")}): a free 3D photography simulator game in the browser with seven lenses and physically based exposure, depth of field and motion blur
 - [Through the Wall](${u("/play/through-the-wall")}): a free webcam game for one or two players: strike the pose to fit through a wall's person-shaped hole, with body tracking on-device
 
-## Portfolio albums
+## Previous work albums
 
 ${albums.map((a) => `- [${a.title}](${u(`/portfolio/${a.slug}`)}): ${a.categories.map((c) => CATEGORY_LABELS[c] ?? c).join(", ")}, ${a.count} photos`).join("\n")}
 

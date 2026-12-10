@@ -16,7 +16,7 @@ const label = project.type === "web" ? "Web" : "Software";
 const schema = [
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Portfolio", path: "/portfolio" },
+    { name: "Previous work", path: "/portfolio" },
     { name: project.title, path: `/portfolio/${project.type}/${project.slug}` },
   ]),
   {
@@ -37,7 +37,7 @@ const schema = [
     title={project.title}
     intro={project.summary}
     compact
-    crumbs={[{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: project.title, path: "" }]}
+    crumbs={[{ name: "Home", path: "/" }, { name: "Previous work", path: "/portfolio" }, { name: project.title, path: "" }]}
   />
   <section class="wrap prose">
     <p><strong>Stack:</strong> {project.stack.join(", ")}</p>

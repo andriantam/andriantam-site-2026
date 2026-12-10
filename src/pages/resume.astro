@@ -19,7 +19,7 @@ const schema = [
 
 <Base image="/og/resume.jpg" imageAlt="Resume of Andrian Tam"
   title="Resume"
-  description="Resume of Andrian Tam: Head of Brand at TROOPERS Singapore, founder of Toge Business Solutions, and software engineer with six years at McKinsey & Company."
+  description="Resume of Andrian Tam: applied AI and full-stack software engineer, with six years at McKinsey & Company and Head of Brand at TROOPERS Singapore."
   type="profile"
   schema={schema}
 >
@@ -39,6 +39,7 @@ const schema = [
       <p class="muted">{RESUME.location}</p>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <p><a href={SITE.social.linkedin} target="_blank" rel="me noopener">LinkedIn ↗</a></p>
+      <p><a href={SITE.social.github} target="_blank" rel="me noopener">GitHub ↗</a></p>
       <p><button type="button" class="btn" onclick="window.print()">Save as PDF</button></p>
     </aside>
 
@@ -79,6 +80,19 @@ const schema = [
             ))
           }
         </ol>
+      </section>
+
+      <section aria-labelledby="featured">
+        <h2 id="featured">Featured projects</h2>
+        <ul class="plain">
+          {
+            RESUME.featured.map((f) => (
+              <li class="reveal">
+                <strong>{f.url ? <a href={f.url} target="_blank" rel="noopener">{f.name}</a> : f.name}</strong>, {f.text}
+              </li>
+            ))
+          }
+        </ul>
       </section>
 
       <section aria-labelledby="skills">
