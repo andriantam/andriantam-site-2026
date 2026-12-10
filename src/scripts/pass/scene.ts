@@ -1293,8 +1293,8 @@ export function initPass(o: PassOptions): PassApi {
   const PITCH0 = phone ? 0.86 : 0.8; // how high the centre of the map sits
   const tall = innerHeight > innerWidth;
   const TOP_AT: Record<string, [number, number]> = tall
-    ? { passion: [0, 0.45], engineering: [-0.15, 0.27], brand: [0.15, 0.27], photography: [0, -0.19], samsung: [-0.22, 0.07], unimas: [0.22, 0.07] }
-    : { passion: [0, 0.28], engineering: [-0.36, 0.02], brand: [0.36, 0.02], photography: [0, -0.15], samsung: [-0.21, 0.17], unimas: [0.21, 0.17] };
+    ? { passion: [0, 0.45], engineering: [-0.15, 0.27], ai: [0.15, 0.27], photography: [0, -0.19], samsung: [-0.22, 0.07], unimas: [0.22, 0.07] }
+    : { passion: [0, 0.2], engineering: [-0.36, 0.02], ai: [0.33, 0.02], photography: [0, -0.16], samsung: [-0.21, 0.17], unimas: [0.21, 0.17] };
   const colorOf = new Map(o.clusters.map((c) => [c.id, new THREE.Color(c.color)]));
   const C0 = skyDir(BASE_YAW, PITCH0);
   const EAST = new THREE.Vector3(-Math.cos(BASE_YAW), 0, Math.sin(BASE_YAW)); // screen right
@@ -1338,17 +1338,20 @@ export function initPass(o: PassOptions): PassApi {
         // Places fan out beyond their discipline. A discipline whose places have nothing under them
         // (Photography) fans wider, so the names sit side by side.
         const leafy = list.every((k) => !(kids.get(k.id) ?? []).length);
-        if (leafy && Math.abs(x) < 0.05) {
-          // A discipline straight below (or above) the centre: its places hang in a short column, names
-          // alternating left and right so they never collide.
-          const sgnY = y < 0 ? -1 : 1, gap = tall ? 0.04 : 0.03;
+        // A discipline straight above or below the centre: its places hang in a short column, names alternating
+        // left and right so they never collide. Below the centre (Previous work) that includes places with projects.
+        if ((leafy || y < 0) && Math.abs(x) < 0.05) {
+          const sgnY = y < 0 ? -1 : 1, gap = tall ? 0.04 : 0.028;
           list.forEach((k, i) => {
             const sd = i % 2 ? 1 : -1;
-            at.set(k.id, [x + sd * 0.012, y + sgnY * ((tall ? 0.075 : 0.058) + i * gap)]);
+            const px = x + sd * 0.012, py = y + sgnY * ((tall ? 0.075 : 0.058) + i * gap);
+            at.set(k.id, [px, py]);
             side.set(k.id, sd);
+            fan(k.id, px, py, 0, 2);
           });
           return;
         }
+        // Places elsewhere fan out around their discipline.
         const r = tall ? 0.13 : 0.16;
         const step = tall ? 0.62 : 0.6;
         list.forEach((k, i) => {

@@ -27,7 +27,7 @@ const altFor = (title: string, i: number) =>
 const schema = [
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Portfolio", path: "/portfolio" },
+    { name: "Previous work", path: "/portfolio" },
     { name: album.title, path: `/portfolio/${album.slug}` },
   ]),
   {
@@ -54,7 +54,7 @@ const schema = [
 
 <Base
   title={`${album.title} photos`}
-  description={fitDescription(`${album.title}: ${intro}`, "Browse the full gallery from the andriantam portfolio.")}
+  description={fitDescription(`${album.title}: ${intro}`, "Browse more of andriantam's previous work.")}
   image={album.cover ? photoUrl(album.cover, 1024) : undefined}
   imageAlt={album.title}
   schema={schema}
@@ -65,7 +65,7 @@ const schema = [
     title={album.title}
     intro={intro}
     compact
-    crumbs={[{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }, { name: album.title, path: `/portfolio/${album.slug}` }]}
+    crumbs={[{ name: "Home", path: "/" }, { name: "Previous work", path: "/portfolio" }, { name: album.title, path: `/portfolio/${album.slug}` }]}
   />
 
   <section class="wrap gallery-wrap">
@@ -80,12 +80,12 @@ const schema = [
         ))
       }
     </ul>
-    <p class="note">A selection from the shoot. Full sets are delivered to clients in high resolution.</p>
+    <p class="note">A selection from the shoot.</p>
 
     <div class="cta">
-      <h2>Planning something similar?</h2>
-      <p class="lede">Tell me the date, the place and what you need.</p>
-      <a class="btn btn-primary" href="/portfolio">Back to the portfolio</a>
+      <h2>Keep browsing</h2>
+      <p class="lede">More albums and films are on the previous work page.</p>
+      <a class="btn btn-primary" href="/portfolio">Back to previous work</a>
     </div>
 
     {

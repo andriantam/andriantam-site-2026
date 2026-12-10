@@ -5,28 +5,27 @@ export const SITE = {
   // Full name: in the home page heading, the resume and the Person structured data.
   person: "Andrian Tam",
   handle: "andriantam",
-  title: "Andrian Tam | Photographer, Software Engineer, Brand Builder",
+  title: "Andrian Tam | Full-stack Software Engineer and Applied AI",
   // 150-160 characters: what Bing and Google show in results without truncating. Used for <meta name="description">.
   metaDescription:
-    "Andrian Tam is a Singapore photographer, software engineer and brand builder: 15 years behind the camera, 6 at McKinsey, now Head of Brand at TROOPERS.",
+    "Andrian Tam (andriantam) is a full-stack software engineer in Singapore: applied AI and MCP tools. Also a techie: cars, cameras, coffee and code.",
   // The three roles, in this order, everywhere they appear.
-  roles: ["Photographer", "Software engineer", "Brand builder"],
+  roles: ["Full-stack software engineer", "Applied AI", "Digital product"],
   description:
-    "Andrian Tam (andriantam) is a photographer, software engineer and brand builder in Singapore: fifteen years behind the camera, six years building software at McKinsey & Company, now Head of Brand at TROOPERS. Hands-on, visual, and open to creative collaborations.",
+    "andriantam is Andrian Tam, a full-stack software engineer in Singapore who applies AI and builds MCP tools, with a focus on digital products. A techie at heart: cars, cameras, coffee and code.",
   // The one slogan. Used in the footer, llms.txt and the home page.
-  tagline: "Moments are not just meant to be captured, but to be experienced",
-  // Where things stand on taking work. One wording, used wherever availability is mentioned.
-  availability:
-    "Not taking regular photography jobs for now. Photography went from hobby to business, and he stepped back to keep it a passion. Still open to creative projects worth making.",
+  tagline: "Good software should feel as effortless as a well-tuned car.",
+  // Where things stand on work. One wording, used wherever availability is mentioned.
+  availability: "Open to conversations about full-stack, applied AI and MCP projects.",
   locale: "en_SG",
   location: { city: "Singapore", country: "Singapore", countryCode: "SG" },
   email: "andriantamwj@gmail.com",
-  whatsapp: "https://wa.me/60122954950",
   social: {
     instagram: "https://www.instagram.com/andriantam/",
     instagramToge: "https://www.instagram.com/togelifestyle/",
     youtube: "https://www.youtube.com/@AndrianTam",
     linkedin: "https://www.linkedin.com/in/andriantam/",
+    github: "https://github.com/andriantam",
     twitch: "https://www.twitch.tv/andriantam",
     flickr: "https://www.flickr.com/photos/39413324@N06/",
     blogger: "https://diy-andrian.blogspot.com/",
@@ -39,7 +38,7 @@ export const SITE = {
 
 // Feature flags
 export const FLAGS = {
-  // Web and software projects are supported in the portfolio but hidden until you switch this on.
+  // Software projects are supported on the previous work page but hidden until you switch this on.
   showDevProjects: false,
 };
 

@@ -9,6 +9,7 @@ const social = [
   { href: SITE.social.instagram, label: "Instagram" },
   { href: SITE.social.youtube, label: "YouTube" },
   { href: SITE.social.linkedin, label: "LinkedIn" },
+  { href: SITE.social.github, label: "GitHub" },
   { href: SITE.social.flickr, label: "Flickr" },
   { href: SITE.social.twitch, label: "Twitch" },
 ];
@@ -19,12 +20,12 @@ const social = [
     <div>
       <p class="tag">{SITE.tagline}</p>
       <p class="small">
-        {SITE.roles[0]}, {SITE.roles[1].toLowerCase()} and {SITE.roles[2].toLowerCase()}, based in {SITE.location.city}.
+        {SITE.roles.join(" · ")}, based in {SITE.location.city}.
       </p>
     </div>
     <nav aria-label="Footer">
       <ul>
-        <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/portfolio">Previous work</a></li>
         <li><a href="/gallery">Gallery</a></li>
         <li><a href="/atlas">Atlas</a></li>
         <li><a href="/articles">Articles</a></li>

@@ -1,15 +1,15 @@
 // Resume content, from the November 2026 resume. Also drives the Person structured data.
 export const RESUME = {
   name: "Andrian Tam",
-  roles: ["Head of Brand", "Software engineer", "Photographer"],
-  location: "Singapore",
+  roles: ["Applied AI", "Full-stack software engineer", "Digital product and agile delivery"],
+  location: "Singapore (Singapore PR and Malaysian citizen, no sponsorship required)",
   summary:
-    "Head of Brand at TROOPERS Singapore, and a software engineer with six years of delivery at McKinsey & Company's digital practice, much of it for financial services. Behind the camera for more than fifteen years.",
+    "Applied AI and full-stack software engineer with ten years of software delivery: six at McKinsey & Company's APAC digital practice, mostly for financial services. Now Head of Brand at TROOPERS Singapore, building the AI and data tooling myself. Photography and video, built over fifteen years, is on the previous work page.",
   highlights: [
-    { value: "15", label: "engineers led and coached in financial services", detail: "McKinsey: a client bank's app launched as the COVID-19 lockdown hit" },
-    { value: "3", label: "financial-services builds", detail: "Client bank app, Jakarta digital lending, Sydney risk monitor" },
-    { value: "6 yrs", label: "delivering software at McKinsey", detail: "Next.js, React, Angular, C#/.NET and Node.js across 5 markets" },
-    { value: "1 week", label: "to a deployable prototype", detail: "Hong Kong aviation eCommerce, deployable online and offline" },
+    { value: "10+ yrs", label: "software delivery", detail: "Full-stack and applied AI across APAC" },
+    { value: "6 yrs", label: "McKinsey APAC", detail: "Coached ~15 developers on a bank's lending app that launched as the lockdown hit" },
+    { value: "96%", label: "faster video (3d to 3h)", detail: "AI video creation and editing with Claude at TROOPERS" },
+    { value: "50x", label: "viewership (200 to 10k)", detail: "Average marketing viewership at a cabinetry company" },
   ],
   experience: [
     {
@@ -19,11 +19,9 @@ export const RESUME = {
       title: "Head of Brand",
       tags: [] as string[],
       points: [
-        "Built a Customer Data Platform (CDP) as the single source of truth for retargeting, tracking lead quality and consolidating talents, clients, visitors and partners.",
-        "Used Claude AI to create and edit videos, cutting editing time from 3 days to 3 hours.",
-        "Managed XHS (Xiaohongshu), a Chinese social app, using Claude translations to attract and convert leads.",
-        "Ran talent campaigns, steered by CDP lead quality.",
-        "Owned quality assurance by working on-ground shifts to learn the requirements first-hand, then trained talents to the expected standard.",
+        "Claude Scheduled Automation: Linked existing HubSpot, Google Sheets, and Meta Ads MCPs through a Claude scheduled automation to track quality lead conversions and steer campaigns.",
+        "HubSpot CRM/CDP: Implemented HubSpot as the single source of truth for retargeting, lead-quality tracking, and consolidating talent, client, visitor, and partner records.",
+        "AI Video & Localization: Automated video creation and editing with Claude AI, cutting editing time from 3 days to 3 hours; managed Xiaohongshu (XHS) using Claude translations to attract and convert leads.",
       ],
     },
     {
@@ -34,9 +32,8 @@ export const RESUME = {
       title: "Director of Business Development",
       tags: [] as string[],
       points: [
-        "Grew marketing viewership 50 times (from 200 to 10,000 average viewers), driving more showroom visits.",
-        "Drove the digital transformation of a traditionally run company: migrated to cloud solutions and introduced transparent client tracking.",
-        "Built a Gemma LLM-powered AI chatbot to answer customer and sales-team questions on product facts.",
+        "Gemma LLM Chatbot: Built a Gemma LLM-powered AI chatbot to answer customer and team inquiries on product facts.",
+        "Digital Transformation & Growth: Drove digital transformation of a traditionally run company; migrated to cloud solutions, introduced transparent client tracking, and grew viewership 50x (200 to 10,000 average viewers), driving more showroom visits.",
       ],
     },
     {
@@ -47,9 +44,7 @@ export const RESUME = {
       title: "Founder",
       tags: [] as string[],
       points: [
-        "Founded a media-driven digital marketing consultancy delivering content for large brands, including Solarvest Group.",
-        "Brand builder and joint-venture (JV) broker.",
-        "Official media for major automotive events, including Autoshow Malaysia, Super GT Sepang and Tokyo Auto Salon.",
+        "Media Consultancy: Founded a marketing and media consultancy serving Solarvest Group, Autoshow Malaysia, Super GT Sepang, and Tokyo Auto Salon.",
       ],
     },
     {
@@ -61,13 +56,15 @@ export const RESUME = {
       title: "Senior Analyst, Software Engineer",
       tags: [] as string[],
       points: [
-        "Led and coached 15 engineers in Agile delivery of a Relationship Manager application for a Malaysian bank (Angular). It launched just as the COVID-19 lockdown hit, so the bank kept receiving applications online. Aligned with designers on versioning and wrote the theming style guides.",
-        "Led development of a consumer-facing digital lending website in Jakarta, including MarTech 360 third-party integration.",
-        "Built the React front end and back-end API integration, including data ingestion (C#, .NET, EF Core), of a digital risk-monitoring app for a Sydney-based financial services client, in an Agile team.",
-        "Developed a carbon-emission tracking tool for a Taiwan-based manufacturing client (Next.js, NestJS).",
-        "Delivered a dynamic eCommerce prototype with analytics tracking for a Hong Kong aviation client in one week, deployable both online and offline.",
-        "Developed a server-side-rendered website for a Bangkok telco client, including migration (Node.js, Pug, Sequelize).",
-        "Contributed to a VR demo app for the mining practice with an Amsterdam-based team.",
+        "Financial Services, Malaysian Bank: Led front-end Agile delivery of a Relationship Manager lending app (Angular, Spring Boot, GitLab CI/CD) over 13 months, coaching ~15 client developers from waterfall to Agile. It launched as the COVID-19 lockdown hit, keeping online applications flowing.",
+        "Financial Services, Sydney Risk Monitor: Built the React front end and C#/.NET/EF Core data ingestion of a risk-monitoring app, shipped via Azure DevOps CI/CD.",
+        "Financial Services, Jakarta Digital Lending: Led the front end and doubled as scrum master for a consumer lending app (Angular, Storybook theme engine). Shipped GA/GTM ad tracking from day 1 and set up Jira velocity tracking.",
+        "Enterprise Auth, Australia: Owned the Okta authentication domain end to end and built delivery pipelines, taking features from design to production in 5 months as the only engineer outside Australia. Demoed sprints to the client CEO.",
+        "Carbon-Emission Platform, Manufacturing Client: Built a 4-tier RBAC system in 2 weeks against a 6-week estimate, plus the notification service (Mailgun) and reporting APIs (NestJS, TypeORM, Postgres), single-handedly.",
+        "Aviation eCommerce Prototype, Hong Kong: Built an eCommerce framework with earn-and-burn credits in 1 week. Deployed 3 apps and 2 databases via docker-compose, with self-hosted Matomo, to run offline in-flight. Won +1 engineer and delivered on time despite a 2x backlog.",
+        "Retail MarTech 360, Bangkok: Designed an automated MarTech 360 architecture in 5 weeks (GA, GTM, Segment, Responsys, Airship) to bring in walk-in customers during the pandemic.",
+        "Admin Dashboard, Bangkok Telco: Single-handedly led a Node.js, Pug and Sequelize web platform and admin dashboard, and trained the client team at handover.",
+        "Engineering Team Lead: Delivery Manager for a MarTech asset team (6 engineers, 2 designers), and set engineering standards.",
       ],
     },
     {
@@ -125,13 +122,19 @@ export const RESUME = {
     },
   ],
   skills: [
-    { group: "Software engineering", items: ["JavaScript", "Python", "C#/.NET", "PHP", "SQL", "React", "Angular", "Next.js", "NestJS", "Node.js", "Laravel", "API and third-party integration", "AWS S3"] },
-    { group: "AI and data", items: ["Google AI Studio (API use, vibe coding)", "LLM chatbots in Python", "Prompt engineering", "Content and image generation", "Customer data platforms"] },
-    { group: "Delivery and leadership", items: ["Agile and Scrum (CSM)", "Team leadership and coaching", "Technical documentation", "Usability testing", "Quality assurance"] },
+    { group: "Engineering and AI", items: ["JavaScript/TypeScript", "Python", "Java", "Go", "C#/.NET (EF Core)", "React", "Next.js", "Angular", "Node.js", "NestJS", "Spring Boot", "Postgres", "MongoDB", "TypeORM", "Claude AI and scheduled automations", "Gemma LLMs", "Google AI Studio", "Prompt engineering"] },
+    { group: "MarTech, analytics and CRM", items: ["GA4", "GTM", "Segment", "Responsys", "Airship", "Unbounce", "Meta Ads", "Matomo", "Netcore", "Twilio", "SendGrid", "HubSpot CRM/CDP"] },
+    { group: "Cloud, DevOps and delivery", items: ["AWS (S3)", "Docker / docker-compose", "GitLab CI/CD", "Azure DevOps", "Okta", "Agile/Scrum (CSM)", "Team leadership", "Sprint planning", "Client coaching"] },
     { group: "Brand and growth", items: ["Digital marketing", "Brand building", "JV brokering", "Ads and campaigns", "Photography", "Videography"] },
     { group: "Domain", items: ["Contracts, corporate agreements and litigation", "Interior design"] },
     { group: "Industries", items: ["Financial services (banking, digital lending, risk monitoring)", "Telecom", "Aviation", "Manufacturing", "Mining"] },
     { group: "Client markets", items: ["Malaysia", "Indonesia", "Australia", "Hong Kong", "Thailand"] },
+  ],
+  // Featured projects, as listed on the resume.
+  featured: [
+    { name: "seo-advisor-mcp", text: "An MCP tool that reviews website performance across SEO and AEO.", url: "https://diy-andrian.blogspot.com/2026/11/i-built-seo-and-aeo-advisor-as-mcp.html" },
+    { name: "ace-mate", text: "An interview-readiness app (Go, React, Postgres) that uses LLMs to match a user's resume to applied jobs." },
+    { name: "andriantam.com", text: "A 3D interactive profile site, architected and deployed end to end in 24 hours with Claude Code.", url: "https://andriantam.com" },
   ],
   // `credential: true` marks certifications (structured data treats them differently from awards).
   awards: [

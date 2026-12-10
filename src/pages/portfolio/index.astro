@@ -1,5 +1,6 @@
 ---
-// Portfolio: the work, the clients and what they said, on one page. This is the quick answer to "what can you do?".
+// Previous work: the photography and video done before the software focus, the clients and what they said, on one page.
+// It is a record of past work, not an offer, so there are no booking calls to action here.
 // Personal and travel albums live in /gallery, so this page stays about work.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -10,7 +11,7 @@ import { getAlbums, CATEGORY_LABELS, isPassion } from "../../lib/flickr";
 import { breadcrumbSchema, faqSchema, abs, PERSON_ID } from "../../lib/schema";
 import { DEV_PROJECTS } from "../../data/projects";
 import { FLAGS, SITE } from "../../config/site";
-import { SERVICES, CLIENTS, TESTIMONIALS, FAQ, VIDEOS } from "../../data/content";
+import { PAST_WORK, CLIENTS, TESTIMONIALS, FAQ, VIDEOS } from "../../data/content";
 import header from "../../assets/photos/automotive-header.jpg";
 
 const brandFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/brands/*", { eager: true });
@@ -31,14 +32,14 @@ const filterCss =
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Portfolio", path: "/portfolio" },
+  { name: "Previous work", path: "/portfolio" },
 ];
 const schema = [
   breadcrumbSchema(crumbs),
   faqSchema(FAQ),
   {
     "@type": "CollectionPage",
-    name: "Portfolio of andriantam",
+    name: "Previous work by andriantam",
     url: abs("/portfolio"),
     author: { "@id": PERSON_ID },
     mainEntity: {
@@ -50,34 +51,34 @@ const schema = [
 ---
 
 <Base image="/og/portfolio.jpg" imageAlt="A motorsport photo by andriantam: a race car at speed"
-  title="Portfolio: photography and video work, clients and testimonials"
-  description={`Automotive, motorsport, event and wedding photography and video by Andrian Tam: ${albums.length} albums and ${CLIENTS.length} clients, including Motul and MG.`}
+  title="Previous work: photography and video, clients and testimonials"
+  description={`Previous photography and video work by Andrian Tam: ${albums.length} albums for ${CLIENTS.length} clients, including Motul and MG.`}
   schema={schema}
 >
   <PageHero
     image={header}
-    eyebrow="Portfolio"
-    title="The work"
-    intro={`${albums.length} albums and ${totalPhotos.toLocaleString("en")} photos for ${CLIENTS.length} clients: automotive and motorsport, events, weddings, products and video. I'm not taking regular jobs for now, but I'm open to creative projects.`}
+    eyebrow="Previous work"
+    title="Photography and video"
+    intro={`${albums.length} albums and ${totalPhotos.toLocaleString("en")} photos for ${CLIENTS.length} clients: automotive and motorsport, events, weddings, products and video. A record of past work, from before the software focus.`}
     crumbs={crumbs}
   >
     <p class="hero-actions">
-      <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=A%20creative%20project`}>Pitch me something creative</a>
+      <a class="btn btn-primary" href="#albums">See the albums</a>
       <a class="btn" href="#voices">What clients said</a>
-      <a class="btn" href="#albums">See the albums</a>
+      <a class="btn" href="/resume">Read the resume</a>
     </p>
   </PageHero>
 
   <!-- What I do -->
   <section class="wrap block" aria-labelledby="can-title">
-    <p class="eyebrow">What I do</p>
-    <h2 id="can-title">Photo, video and the tech around them</h2>
+    <p class="eyebrow">What it covered</p>
+    <h2 id="can-title">Photography and video, by type</h2>
     <ul class="can">
       {
-        SERVICES.map((s) => (
+        PAST_WORK.map((s) => (
           <li>
             <strong>{s.href && s.href !== "/portfolio" ? <a href={s.href}>{s.title}</a> : s.title}</strong>
-            <span>{s.outcome}</span>
+            <span>{s.body}</span>
           </li>
         ))
       }
@@ -206,14 +207,14 @@ const schema = [
   <section class="wrap block" aria-labelledby="questions-title">
     <div class="contact">
       <div>
-        <p class="eyebrow">Open to creative projects</p>
-        <h2 id="questions-title">Got something worth making?</h2>
+        <p class="eyebrow">Software and AI</p>
+        <h2 id="questions-title">Want to talk shop?</h2>
         <p class="lede">
-          Photography started as a hobby and became a business. When every frame was for money, the creativity went, so I stopped
-          taking regular clients. If you have something more creative in mind, I'm open to it.
+          I'm focused on full-stack, applied AI and MCP tools now. If that's what you're working on, or you want to talk about cars,
+          cameras or coffee, get in touch.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=A%20creative%20project`}>Email me</a>
+          <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=Hello`}>Email me</a>
           <a class="btn" href={SITE.social.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
         </div>
       </div>

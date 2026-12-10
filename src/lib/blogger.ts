@@ -82,7 +82,13 @@ function scrub(s: string): string {
     .replace(/Hope this helps and check out <a[^>]*>ZBOM Malaysia<\/a> where we bring your interior design concepts to life!/gi, "Hope this helps!")
     .replace(/<i>ZBOM Andrian<\/i>/gi, "<i>Andrian</i>")
     .replace(/<a[^>]*>\s*ZBOM[^<]*<\/a>/gi, "a cabinetry company")
-    .replace(/ZBOM( Malaysia| Manufacturing)?/gi, "a cabinetry company");
+    .replace(/ZBOM( Malaysia| Manufacturing)?/gi, "a cabinetry company")
+    // WhatsApp links to the owner's phone are not shown: drop the link, its number and the wording around it.
+    .replace(/\(?<a[^>]*wa\.me[^>]*>[^<]*<\/a>\)?/gi, "")
+    .replace(/contact us at(?:&nbsp;|\s)*to order/gi, "contact us to order")
+    .replace(/\bat(?:&nbsp;|\s)+(?=(?:&nbsp;|\s)*or visit)/gi, "")
+    .replace(/\+?60\s?12\s?2954950/g, "")
+    .replace(/\s*\(\s*\)/g, "");
 }
 
 // Blogger image URLs carry their size in the path (s1600, s16000, w640-h480).

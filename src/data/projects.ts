@@ -25,7 +25,7 @@ export const DEV_PROJECTS: DevProject[] = [
     title: "andriantam.com",
     year: "2026",
     summary:
-      "This site: a static Astro build that pulls articles from Blogger and photos from Flickr at build time, with a scroll-scrubbed video hero and a three.js photographer simulator.",
+      "This site: a static Astro build that pulls articles from Blogger and photos from Flickr at build time, with a scroll-scrubbed video hero and a three.js photography simulator.",
     stack: ["Astro", "TypeScript", "three.js", "WebGL", "Cloudflare Pages"],
   },
 ];

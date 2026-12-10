@@ -23,7 +23,7 @@ export const GET: APIRoute = async () => {
     <title>Articles by ${esc(SITE.name)}</title>
     <link>${SITE.url}/articles</link>
     <atom:link href="${SITE.url}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Guides and notes on photography, cars, driving and tech.</description>
+    <description>Notes on full-stack development, applied AI, MCP tools, cars, cameras and tech.</description>
     <language>en</language>
 ${items}
   </channel>

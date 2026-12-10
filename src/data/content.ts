@@ -1,83 +1,33 @@
 // Home page content. Edit text here; images live in src/assets.
-import type { ImageMetadata } from "astro";
 
-import photography from "../assets/services/digital.jpg";
-import videography from "../assets/services/video.jpg";
-import hybrid from "../assets/services/hybrid.jpg";
-import film from "../assets/services/film.jpg";
-import drone from "../assets/services/drone.jpg";
-import pov from "../assets/services/pov.jpg";
-import tech from "../assets/services/web.jpg";
-
-export interface Service {
-  id: string;
-  title: string;
-  outcome: string; // what the client walks away with
-  body: string;
-  image: ImageMetadata;
-  alt: string;
-  href?: string;
-}
-
-export const SERVICES: Service[] = [
+// Previous work: the photography and video done before the software focus. A record of past work, not an offer.
+export const PAST_WORK: { id: string; title: string; body: string; href?: string }[] = [
   {
-    id: "photography",
-    title: "Photography",
-    outcome: "Sharp, story-led images you can publish the same week",
-    body: "Automotive and motorsport, launches, corporate events, weddings and products. More than 15 years behind the camera, from rolling shots at Sepang to gala dinners and studio product work.",
-    image: photography,
-    alt: "andriantam photographing an event on stage with two camera bodies",
+    id: "automotive",
+    title: "Automotive and motorsport",
+    body: "Rolling shots, track days, launches and race weekends, including Super GT, GT World Challenge and the Sepang 1000km.",
     href: "/portfolio",
   },
   {
-    id: "videography",
-    title: "Videography",
-    outcome: "Cinematic edits in wide format and vertical reels",
-    body: "Event recaps, brand films and social-first reels, shot with a cinematic tone. Formerly Tam's Up Productions.",
-    image: videography,
-    alt: "andriantam filming with a camera on a handheld gimbal",
+    id: "events",
+    title: "Events and corporate",
+    body: "Gala dinners, conferences, launches and owners' gatherings.",
+  },
+  {
+    id: "weddings",
+    title: "Weddings and couples",
+    body: "Weddings, registrations and proposals, some shot on film.",
+  },
+  {
+    id: "products",
+    title: "Products and food",
+    body: "Product shoots for brands and jewellers, and food for restaurants.",
+  },
+  {
+    id: "video",
+    title: "Video and drone",
+    body: "Event recaps, brand films and vertical reels, with gimbal, drone and helmet-camera footage.",
     href: "/portfolio/videography",
-  },
-  {
-    id: "hybrid",
-    title: "Hybrid photo and video",
-    outcome: "One person, both deliverables, one budget",
-    body: "For lean productions that need photos and video from a single shooter. Some moments will exist on one format and not the other, and we agree on that up front.",
-    image: hybrid,
-    alt: "andriantam with a telephoto lens at a car event",
-  },
-  {
-    id: "film",
-    title: "Film photography",
-    outcome: "Real film, for couples and brands that want texture",
-    body: "35mm and medium format, including weddings shot on film. A slower, more deliberate way of working that shows in the final frames.",
-    image: film,
-    alt: "andriantam holding a twin-lens reflex medium format film camera",
-  },
-  {
-    id: "drone",
-    title: "Drone",
-    outcome: "Aerial B-roll that gives your story scale",
-    body: "Cinematic aerials for events, convoys and locations, flown with DJI drones from the Spark through to the Mini series.",
-    image: drone,
-    alt: "A DJI drone hovering above grass",
-  },
-  {
-    id: "pov",
-    title: "POV helmet camera",
-    outcome: "The driver's-eye view your audience never gets",
-    body: "Helmet-mounted point-of-view capture, with me as the on-camera POV talent, for drives, track sessions and experiential content.",
-    image: pov,
-    alt: "andriantam wearing a helmet rig with a mounted point-of-view camera",
-  },
-  {
-    id: "tech",
-    title: "Tech consulting",
-    outcome: "A senior software engineer in your corner",
-    body: "Nearly 10 years building software for clients across Asia, Europe, the US and Australia, including six years at McKinsey Digital. I advise on technical direction and help build software engineering teams.",
-    image: tech,
-    alt: "andriantam coding on a laptop in a workshop",
-    href: "/resume",
   },
 ];
 
@@ -131,23 +81,23 @@ export const TESTIMONIALS: Testimonial[] = [
   { name: "M Fairuz B Rosli", context: "SES Dynamics Track Day 2024", photo: "fairuz.jpg", quote: "The shots were a masterpiece. The way it was organised was priceless." },
 ];
 
-// Answers written from facts on the site. Shown on the photography page and marked up as FAQPage.
+// Answers written from facts on the site. Shown on the previous work page and marked up as FAQPage.
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: "Is andriantam taking photography bookings?",
-    a: "Not regular jobs for now. Photography started as a hobby and became a business, and Andrian stepped back from client work to keep it a passion. He is still open to creative projects, and happy to talk photography over coffee: email andriantamwj@gmail.com.",
+    q: "What is andriantam working on now?",
+    a: "Full-stack software engineering and digital products, plus applied AI, including MCP tools. Currently Head of Brand at TROOPERS Singapore, where the AI tooling is built in-house.",
   },
   {
-    q: "What kind of photography did andriantam do?",
-    a: "Automotive and motorsport (rolling shots, track days, car launches), corporate and brand events, weddings and couples, products, and food. He also shoots film in 35mm and medium format.",
+    q: "What are MCP tools?",
+    a: "MCP (Model Context Protocol) servers give AI assistants structured, controlled access to a tool or data source. andriantam builds them, for example an SEO and AEO advisor that brings Search Console, Google Analytics, Bing and PageSpeed data into one assistant.",
+  },
+  {
+    q: "What photography and video work was done before?",
+    a: "Automotive and motorsport, events, weddings, products and video, for clients across Malaysia, Singapore, Australia and Southeast Asia. It is listed on the previous work page as a record of past work.",
   },
   {
     q: "Where is andriantam based?",
-    a: "Singapore. He photographed across Malaysia, and in Singapore, Australia and around Southeast Asia.",
-  },
-  {
-    q: "Does Andrian shoot on film?",
-    a: "Yes. He shoots 35mm and medium format film, and has shot weddings on film.",
+    a: "Singapore.",
   },
 ];
 
