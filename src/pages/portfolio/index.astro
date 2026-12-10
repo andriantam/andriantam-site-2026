@@ -14,9 +14,6 @@ import { FLAGS, SITE } from "../../config/site";
 import { PAST_WORK, CLIENTS, TESTIMONIALS, FAQ, VIDEOS, SOLARVEST_REELS } from "../../data/content";
 import header from "../../assets/photos/automotive-header.jpg";
 
-// Instagram's official embed style (from the embed code on the post), so the reels look like Instagram's own embeds.
-const EMBED_STYLE = "background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin:1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);";
-
 const brandFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/brands/*", { eager: true });
 const faceFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/testimonials/*", { eager: true });
 const brand = (f: string) => brandFiles[`../../assets/brands/${f}`]?.default;
@@ -209,19 +206,20 @@ const schema = [
   <section class="wrap block" id="solarvest" aria-labelledby="solarvest-title">
     <p class="eyebrow">Video</p>
     <h2 id="solarvest-title">Reels for Solarvest</h2>
-    <p class="lede">Vertical reels shot for Solarvest Group, embedded as they were posted on Instagram.</p>
-    <ul class="reel-embeds">
+    <p class="lede">Vertical reels shot for Solarvest Group. Each one opens on Instagram.</p>
+    <ul class="reel-list">
       {
-        SOLARVEST_REELS.map((r) => (
+        SOLARVEST_REELS.map((r, i) => (
           <li>
-            <blockquote class="instagram-media" data-instgrm-permalink={r} data-instgrm-version="14" style={EMBED_STYLE}>
-              <a href={r} target="_blank" rel="noopener">View this post on Instagram</a>
-            </blockquote>
+            <a class="reel-card" href={r} target="_blank" rel="noopener">
+              <span class="cat">Reel {i + 1}</span>
+              <span class="title">Watch on Instagram</span>
+              <span class="play" aria-hidden="true">↗</span>
+            </a>
           </li>
         ))
       }
     </ul>
-    <script async src="//www.instagram.com/embed.js"></script>
     <p class="aside">
       <a href="https://www.instagram.com/solarvestgroup/" target="_blank" rel="noopener">More on Solarvest's Instagram ↗</a>
     </p>
@@ -293,19 +291,38 @@ const schema = [
     margin-top: 2rem;
     color: var(--text-2);
   }
-  .reel-embeds {
+  .reel-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 326px), 1fr));
-    gap: 1.25rem;
-    justify-items: center;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
   }
-  .reel-embeds li {
-    width: 100%;
-    display: flex;
-    justify-content: center;
+  .reel-card {
+    display: grid;
+    gap: 0.35rem;
+    aspect-ratio: 9 / 12;
+    align-content: space-between;
+    padding: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .reel-card:hover {
+    border-color: var(--gold);
+  }
+  .reel-card .title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .reel-card .play {
+    font-size: 1.6rem;
+    color: var(--gold);
   }
 
   .filters {
