@@ -11,7 +11,7 @@ import { getAlbums, CATEGORY_LABELS, isPassion } from "../../lib/flickr";
 import { breadcrumbSchema, faqSchema, abs, PERSON_ID } from "../../lib/schema";
 import { DEV_PROJECTS } from "../../data/projects";
 import { FLAGS, SITE } from "../../config/site";
-import { PAST_WORK, CLIENTS, TESTIMONIALS, FAQ, VIDEOS } from "../../data/content";
+import { PAST_WORK, CLIENTS, TESTIMONIALS, FAQ, VIDEOS, SOLARVEST_REELS } from "../../data/content";
 import header from "../../assets/photos/automotive-header.jpg";
 
 const brandFiles = import.meta.glob<{ default: ImageMetadata }>("../../assets/brands/*", { eager: true });
@@ -24,7 +24,6 @@ const counts = new Map<string, number>();
 for (const a of albums) for (const c of a.categories) counts.set(c, (counts.get(c) ?? 0) + 1);
 const cats = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
 const devProjects = FLAGS.showDevProjects ? DEV_PROJECTS : [];
-const totalPhotos = albums.reduce((n, a) => n + a.count, 0);
 
 const filterCss =
   cats.map((c) => `.portfolio:has(#f-${c}:checked) .album:not([data-cats~="${c}"]){display:none}`).join("\n") +
@@ -52,14 +51,14 @@ const schema = [
 
 <Base image="/og/portfolio.jpg" imageAlt="A motorsport photo by andriantam: a race car at speed"
   title="Previous work: photography and video, clients and testimonials"
-  description={`Previous photography and video work by Andrian Tam: ${albums.length} albums for ${CLIENTS.length} clients, including Motul and MG.`}
+  description="Previous photography and video work by Andrian Tam: a passion that became a business serving brands, clubs and events."
   schema={schema}
 >
   <PageHero
     image={header}
     eyebrow="Previous work"
     title="Photography and video"
-    intro={`${albums.length} albums and ${totalPhotos.toLocaleString("en")} photos for ${CLIENTS.length} clients: automotive and motorsport, events, weddings, products and video. A record of past work, from before the software focus.`}
+    intro="I've been shooting since high school. Then that passion became a business, and the work became about serving the people who hired me. These are the results."
     crumbs={crumbs}
   >
     <p class="hero-actions">
@@ -203,6 +202,31 @@ const schema = [
     <p class="aside">Looking for the personal work? Travel, night skies and film are in the <a href="/gallery">gallery</a>.</p>
   </section>
 
+  <!-- Solarvest reels -->
+  <section class="wrap block" id="solarvest" aria-labelledby="solarvest-title">
+    <p class="eyebrow">Video</p>
+    <h2 id="solarvest-title">Reels for Solarvest</h2>
+    <p class="lede">Vertical reels shot for Solarvest Group, shown here as they were posted on Instagram.</p>
+    <ul class="reel-embeds">
+      {
+        SOLARVEST_REELS.map((r, i) => (
+          <li>
+            <iframe
+              src={`${r}embed/`}
+              title={`Solarvest reel ${i + 1} on Instagram`}
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media; picture-in-picture; web-share"
+            />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="aside">
+      <a href="https://www.instagram.com/solarvestgroup/" target="_blank" rel="noopener">More on Solarvest's Instagram ↗</a>
+    </p>
+  </section>
+
   <!-- Availability and questions -->
   <section class="wrap block" aria-labelledby="questions-title">
     <div class="contact">
@@ -268,6 +292,27 @@ const schema = [
   .aside {
     margin-top: 2rem;
     color: var(--text-2);
+  }
+  .reel-embeds {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+    justify-items: center;
+  }
+  .reel-embeds li {
+    width: 100%;
+    max-width: 360px;
+  }
+  .reel-embeds iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 400 / 480;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--ink-2);
   }
 
   .filters {
