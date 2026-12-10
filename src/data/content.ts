@@ -113,6 +113,15 @@ export const REELS = [
   "https://www.instagram.com/p/C-XjDedSN2s/",
 ];
 
+// Solarvest Group reels, embedded on the previous work page. Permalinks, so the page can build each /embed/ URL.
+export const SOLARVEST_REELS = [
+  "https://www.instagram.com/solarvestgroup/reel/DbKHemwjLQu/",
+  "https://www.instagram.com/solarvestgroup/reel/DaJv8cSgh95/",
+  "https://www.instagram.com/solarvestgroup/reel/DYlAD3Wj86U/",
+  "https://www.instagram.com/solarvestgroup/reel/DXp4tnUEd4b/",
+  "https://www.instagram.com/solarvestgroup/reel/DXggO6NAn_D/",
+];
+
 // Albums featured on the home page, by Flickr album title. Change freely.
 export const FEATURED_ALBUMS = [
   "Fanatec GT World Challenge",
