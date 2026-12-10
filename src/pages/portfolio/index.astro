@@ -206,18 +206,16 @@ const schema = [
   <section class="wrap block" id="solarvest" aria-labelledby="solarvest-title">
     <p class="eyebrow">Video</p>
     <h2 id="solarvest-title">Reels for Solarvest</h2>
-    <p class="lede">Vertical reels shot for Solarvest Group, shown here as they were posted on Instagram.</p>
-    <ul class="reel-embeds">
+    <p class="lede">Vertical reels shot for Solarvest Group. Each one opens on Instagram.</p>
+    <ul class="reel-list">
       {
         SOLARVEST_REELS.map((r, i) => (
           <li>
-            <iframe
-              src={`${r}embed/`}
-              title={`Solarvest reel ${i + 1} on Instagram`}
-              loading="lazy"
-              allowtransparency="true"
-              allow="encrypted-media; picture-in-picture; web-share"
-            />
+            <a class="reel-card" href={r} target="_blank" rel="noopener">
+              <span class="cat">Reel {i + 1}</span>
+              <span class="title">Watch on Instagram</span>
+              <span class="play" aria-hidden="true">↗</span>
+            </a>
           </li>
         ))
       }
@@ -293,26 +291,38 @@ const schema = [
     margin-top: 2rem;
     color: var(--text-2);
   }
-  .reel-embeds {
+  .reel-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: 1.25rem;
-    justify-items: center;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 1rem;
   }
-  .reel-embeds li {
-    width: 100%;
-    max-width: 360px;
-  }
-  .reel-embeds iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 400 / 480;
-    border: 0;
+  .reel-card {
+    display: grid;
+    gap: 0.35rem;
+    aspect-ratio: 9 / 12;
+    align-content: space-between;
+    padding: 1.25rem;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius);
     background: var(--ink-2);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .reel-card:hover {
+    border-color: var(--gold);
+  }
+  .reel-card .title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .reel-card .play {
+    font-size: 1.6rem;
+    color: var(--gold);
   }
 
   .filters {
@@ -629,3 +639,4 @@ const schema = [
     }
   }
 </style>
+
