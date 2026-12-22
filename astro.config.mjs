@@ -85,6 +85,77 @@ function legacyRedirects() {
   };
 }
 
+// Validates every indexable page's <meta name="description"> after build:
+// must be present, 120-160 characters, and not truncated with an ellipsis.
+/** @returns {import("astro").AstroIntegration} */
+function validateMetaDescriptions() {
+  const MIN = 120;
+  const MAX = 160;
+  /** @param {string} s */
+  const decode = (s) =>
+    s
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&#x27;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">");
+
+  return {
+    name: "validate-meta-descriptions",
+    hooks: {
+      "astro:build:done": ({ dir, logger }) => {
+        const root = decodeURIComponent(dir.pathname);
+        /** @type {string[]} */
+        const issues = [];
+
+        /** @param {string} current */
+        const walk = (current) => {
+          for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+            const full = path.join(current, entry.name);
+            if (entry.isDirectory()) {
+              walk(full);
+              continue;
+            }
+            if (!entry.name.endsWith(".html") || entry.name === "404.html") continue;
+            const html = fs.readFileSync(full, "utf8");
+            if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html) || /<meta[^>]+http-equiv="refresh"/i.test(html)) continue;
+
+            const rel = "/" + path.relative(root, path.dirname(full));
+            const route = rel === "/." ? "/" : rel;
+            const match = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+            const desc = match ? decode(match[1]).trim() : "";
+
+            if (!desc) {
+              const hint = route.startsWith("/articles/") ? " (add it to src/data/article-meta.json)" : "";
+              issues.push(`${route}: missing <meta name="description">${hint}`);
+            } else if (/(\u2026|\.\.\.)$/.test(desc)) {
+              issues.push(`${route}: truncated description (${desc.length} chars) -> "${desc}"`);
+            } else if (desc.length < MIN || desc.length > MAX) {
+              issues.push(`${route}: ${desc.length} chars (expected ${MIN}-${MAX}) -> "${desc}"`);
+            }
+          }
+        };
+
+        walk(root);
+        if (issues.length === 0) {
+          logger.info(`all indexable pages have valid ${MIN}-${MAX} char meta descriptions`);
+          return;
+        }
+
+        const report = `${issues.length} meta description issue(s):\n  - ${issues.join("\n  - ")}`;
+        const allowWarnOnly =
+          process.env.STRICT_META !== "1" &&
+          Boolean(process.env.CF_PAGES || process.env.WORKERS_CI || process.env.GITHUB_EVENT_NAME === "schedule");
+        if (allowWarnOnly) {
+          logger.warn(report);
+        } else {
+          throw new Error(report);
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   trailingSlash: "never",
@@ -98,6 +169,7 @@ export default defineConfig({
       changefreq: "weekly",
     }),
     legacyRedirects(),
+    validateMetaDescriptions(),
   ],
   image: {
     responsiveStyles: false,

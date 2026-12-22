@@ -2,15 +2,11 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { SITE } from "../config/site";
-import { fitDescription } from "../lib/meta";
 ---
 
 <Base
   title="Usage and permission"
-  description={fitDescription(
-    "How to ask to use andriantam's photos and videos, and how to credit them.",
-    "Email first for permission, and credit the photo or video where it is used.",
-  )}
+  description="How to ask permission to use andriantam's photos and videos, and how to credit them properly. Email first for approval before republishing."
 >
   <PageHero eyebrow="Usage" title="Using photos and videos" intro="The photos and videos on this site are copyrighted work." compact />
   <section class="wrap prose">

@@ -102,9 +102,27 @@ export const FAQ: { q: string; a: string }[] = [
 ];
 
 export const VIDEOS = [
-  { id: "oWwDPp2DEF4", title: "Motul Awesome Racing Team at Sepang Circuit 1000KM 2024", client: "MR Lubricant Sdn Bhd" },
-  { id: "HsjUOL-zKVI", title: "Oversteer Movie Malaysia exclusive car gathering, meet and greet", client: "andriantam" },
-  { id: "3Gkq9NFsofQ", title: "What is the car scene like in Sydney and NSW?", client: "andriantam" },
+  {
+    id: "oWwDPp2DEF4",
+    title: "Motul Awesome Racing Team at Sepang Circuit 1000KM 2024",
+    client: "MR Lubricant Sdn Bhd",
+    description:
+      "Motul Awesome Racing Team at Sepang Circuit 1000KM 2024: a motorsport film by andriantam for MR Lubricant Sdn Bhd. Watch the full race recap.",
+  },
+  {
+    id: "HsjUOL-zKVI",
+    title: "Oversteer Movie Malaysia exclusive car gathering, meet and greet",
+    client: "andriantam",
+    description:
+      "Oversteer Movie Malaysia exclusive car gathering, meet and greet: an automotive event film shot and edited by andriantam. Watch the full recap.",
+  },
+  {
+    id: "3Gkq9NFsofQ",
+    title: "What is the car scene like in Sydney and NSW?",
+    client: "andriantam",
+    description:
+      "What is the car scene like in Sydney and NSW? A short automotive film by andriantam exploring car culture across Sydney and New South Wales.",
+  },
 ];
 
 export const REELS = [

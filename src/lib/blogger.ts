@@ -1,6 +1,9 @@
 // Articles come from Blogger, fetched once at build time (the API key never reaches the browser).
 import { env, getJson, slugify, uniqueSlugs, withSnapshot } from "./snapshot";
 import hidden from "../data/hidden-articles.json";
+import articleMeta from "../data/article-meta.json";
+
+const META_DESCRIPTIONS: Record<string, string> = articleMeta;
 
 export interface Article {
   id: string;
@@ -12,6 +15,7 @@ export interface Article {
   labels: string[];
   image: string | null;
   excerpt: string;
+  metaDescription: string;
   html: string;
   wordCount: number;
 }
@@ -60,6 +64,7 @@ async function fetchAll(): Promise<Article[]> {
       labels: p.labels ?? [],
       image: p.images?.[0]?.url ? sizedBloggerImage(p.images[0].url, 1600) : firstImage(html),
       excerpt: excerpt(text),
+      metaDescription: META_DESCRIPTIONS[slugs.get(p) as string] ?? "",
       html,
       wordCount: text.split(/\s+/).filter(Boolean).length,
     };
@@ -67,11 +72,32 @@ async function fetchAll(): Promise<Article[]> {
 }
 
 export function getArticles(): Promise<Article[]> {
-  return withSnapshot("articles", fetchAll).then((list) =>
-    list
-      .filter((a) => !HIDDEN.has(a.title.trim()))
-      .map((a) => ({ ...a, title: scrub(a.title), excerpt: scrub(a.excerpt), html: scrub(a.html) }))
-      .sort((a, b) => +new Date(b.published) - +new Date(a.published)),
+  return withSnapshot("articles", fetchAll).then((list) => {
+    const visible = list.filter((a) => !HIDDEN.has(a.title.trim()));
+    const slugById = new Map(visible.map((a) => [a.id, a.slug]));
+    return visible
+      .map((a) => ({
+        ...a,
+        title: scrub(a.title),
+        excerpt: scrub(a.excerpt),
+        metaDescription: META_DESCRIPTIONS[a.slug] ?? "",
+        html: rewriteLegacyArticleLinks(scrub(a.html), slugById),
+      }))
+      .sort((a, b) => +new Date(b.published) - +new Date(a.published));
+  });
+}
+
+// Rewrite any legacy /article/<numeric-id> (or /article) links embedded in Blogger post HTML
+// so every internal link points straight to its canonical /articles/<slug> URL.
+function rewriteLegacyArticleLinks(html: string, slugById: Map<string, string>): string {
+  return html.replace(
+    /<a\b([^>]*?)href="(?:https?:\/\/(?:www\.)?andriantam\.com)?\/article(?:\/(\d+))?\/?([#?][^"]*)?"([^>]*)>/gi,
+    (_m, before: string, id: string | undefined, suffix = "", after: string) => {
+      const slug = id ? slugById.get(id) : undefined;
+      const href = slug ? `/articles/${slug}${suffix}` : "/articles";
+      const attrs = `${before}${after}`.replace(/\s*target="_blank"/gi, "").replace(/\s*rel="noopener(?:\s+noreferrer)?"/gi, "").trim();
+      return attrs ? `<a ${attrs} href="${href}">` : `<a href="${href}">`;
+    },
   );
 }
 

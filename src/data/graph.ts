@@ -32,6 +32,7 @@ export interface GraphNode {
   hub?: boolean; // one of the four disciplines
   when?: string;
   blurb: string;
+  metaDescription?: string; // 120-160 chars for <meta name="description"> when blurb sits outside that range
   tags?: string[]; // tools and skills, shown on the card rather than as stars
   links?: string[]; // lines that cross the tree
   href?: string;
@@ -81,6 +82,8 @@ export const NODES: GraphNode[] = [
     when: "2016 to 2017",
     blurb:
       "Full-stack web developer at Isobar, part of Dentsu Aegis Network. Interactive campaign sites for brands, Laravel brought in on new builds, and a small photo and video studio set up in the office.",
+    metaDescription:
+      "Full-stack web developer at Isobar (Dentsu Aegis Network): interactive brand campaign sites, Laravel builds, and an in-house photo and video studio.",
     tags: ["Laravel", "PHP", "JavaScript", "SQL", "AWS S3"],
   },
   {
@@ -99,6 +102,8 @@ export const NODES: GraphNode[] = [
     cluster: "code",
     kind: "project",
     blurb: "An Arduino-based infrared trigger that turned an on-ground installation into something people could interact with.",
+    metaDescription:
+      "An Arduino-based infrared trigger built at Isobar to turn an on-ground brand installation into an interactive experience for event visitors.",
     tags: ["Arduino", "Human-computer interaction"],
   },
   {
@@ -118,6 +123,8 @@ export const NODES: GraphNode[] = [
     cluster: "code",
     kind: "project",
     blurb: "Back-end projects on Node.js with Hapi and MongoDB (Mongoose).",
+    metaDescription:
+      "Back-end software engineering projects at VLT Labs built on Node.js with the Hapi framework and MongoDB (Mongoose) for client web applications.",
     tags: ["Node.js", "Hapi", "MongoDB"],
   },
   {
@@ -127,6 +134,8 @@ export const NODES: GraphNode[] = [
     cluster: "code",
     kind: "project",
     blurb: "Python Scrapy scrapers that collected third-party web data and loaded it into an existing database.",
+    metaDescription:
+      "Python Scrapy web scrapers built at VLT Labs to collect third-party web data and load it cleanly into an existing production database.",
     tags: ["Python", "Scrapy"],
   },
   {
@@ -138,6 +147,8 @@ export const NODES: GraphNode[] = [
     when: "2018 to 2024",
     blurb:
       "Six years as a software engineer in McKinsey's digital practice, much of it in financial services, for clients in Malaysia, Indonesia, Australia, Hong Kong, Thailand and Taiwan. Certified ScrumMaster.",
+    metaDescription:
+      "Six years as a software engineer in McKinsey's digital practice, building financial services products across Asia and Australia. Certified ScrumMaster.",
     tags: ["Angular", "React", "Next.js", "NestJS", "C#/.NET", "Node.js", "Agile"],
     href: "/resume",
     hrefLabel: "Read the resume",
@@ -150,6 +161,8 @@ export const NODES: GraphNode[] = [
     kind: "project",
     blurb:
       "An Angular application for a Malaysian bank. I led and coached 15 engineers, and wrote the theming style guides with the designers. It launched as the COVID-19 lockdown hit, so the bank kept taking applications online.",
+    metaDescription:
+      "An Angular relationship-manager app for a Malaysian bank. I led 15 engineers and co-wrote the design system so applications stayed online during lockdown.",
     tags: ["Angular", "Team lead", "Design system"],
   },
   {
@@ -177,6 +190,8 @@ export const NODES: GraphNode[] = [
     cluster: "code",
     kind: "project",
     blurb: "A carbon-emission tracking tool for a manufacturing client.",
+    metaDescription:
+      "A carbon-emission tracking tool built with Next.js and NestJS for a manufacturing client in Taiwan during my time at McKinsey & Company.",
     tags: ["Next.js", "NestJS"],
   },
   {
@@ -208,6 +223,8 @@ export const NODES: GraphNode[] = [
     kind: "project",
     blurb:
       "An MCP server that brings Search Console, Google Analytics, Bing Webmaster Tools, PageSpeed and AI-crawler checks into one place, so an AI assistant can answer SEO questions from real data.",
+    metaDescription:
+      "An MCP server uniting Search Console, GA4, Bing Webmaster Tools, PageSpeed and AI-crawler checks so AI assistants answer SEO questions from real data.",
     tags: ["MCP", "Search Console", "GA4", "Bing Webmaster Tools"],
     href: "https://diy-andrian.blogspot.com/2026/11/i-built-seo-and-aeo-advisor-as-mcp.html",
     hrefLabel: "Read how I built it",
@@ -229,6 +246,8 @@ export const NODES: GraphNode[] = [
     kind: "role",
     when: "2026 to now",
     blurb: "Head of Brand. I run the campaigns and content, and build the tools behind them myself.",
+    metaDescription:
+      "Head of Brand at TROOPERS Singapore (2026 to now): running campaigns and content while building the AI and data tools behind them in-house.",
     tags: ["Head of Brand", "Claude", "Campaigns"],
     href: "/resume",
     hrefLabel: "Read the resume",
@@ -249,6 +268,8 @@ export const NODES: GraphNode[] = [
     cluster: "ai",
     kind: "project",
     blurb: "A workflow that uses Claude to create and edit videos. It cut three days of editing down to three hours.",
+    metaDescription:
+      "An AI-assisted video creation and editing workflow powered by Claude at TROOPERS Singapore, cutting three days of manual video editing down to three hours.",
     tags: ["Claude", "Video"],
   },
   {
@@ -258,6 +279,8 @@ export const NODES: GraphNode[] = [
     cluster: "ai",
     kind: "project",
     blurb: "Running the brand on XHS, the Chinese social app, with Claude handling translation so the tone lands and leads convert.",
+    metaDescription:
+      "Running TROOPERS Singapore's brand presence on Xiaohongshu (XHS), using Claude for culturally accurate translation so the tone lands and leads convert.",
     tags: ["Claude", "Social"],
   },
   {
@@ -268,6 +291,8 @@ export const NODES: GraphNode[] = [
     kind: "role",
     when: "2025 to 2026",
     blurb: "Director of Business Development at a cabinetry and interiors company, taking a traditionally run business digital.",
+    metaDescription:
+      "Director of Business Development at a cabinetry and interiors company (2025–2026), modernising a traditionally run business with cloud tools and AI.",
     tags: ["Business development", "Digital transformation"],
   },
   {
@@ -277,6 +302,8 @@ export const NODES: GraphNode[] = [
     cluster: "ai",
     kind: "project",
     blurb: "Grew average marketing viewership from 200 to 10,000, which brought more people into the showroom.",
+    metaDescription:
+      "Grew average marketing viewership 50x from 200 to 10,000 at a cabinetry and interiors company, turning digital reach into real showroom visits.",
   },
   {
     id: "digital",
@@ -285,6 +312,8 @@ export const NODES: GraphNode[] = [
     cluster: "ai",
     kind: "project",
     blurb: "Moved the company onto cloud tools and introduced transparent tracking for every client.",
+    metaDescription:
+      "Led digital transformation at a cabinetry and interiors company, moving operations onto cloud tools and introducing transparent client project tracking.",
   },
   {
     id: "chatbot",
@@ -293,6 +322,8 @@ export const NODES: GraphNode[] = [
     cluster: "ai",
     kind: "project",
     blurb: "A chatbot on Google's Gemma model that answers customer and sales-team questions with product facts.",
+    metaDescription:
+      "A Python product chatbot built on Google's Gemma LLM to answer customer and sales-team questions accurately with grounded cabinetry product facts.",
     tags: ["Gemma", "Python", "LLM"],
   },
 
@@ -316,6 +347,8 @@ export const NODES: GraphNode[] = [
     cluster: "road",
     kind: "skill",
     blurb: "A blue Subaru WRX, track days and the car scene. The drive up the mountain pass on the home page is the same car.",
+    metaDescription:
+      "A blue Subaru WRX, Sepang track days and the car scene—the same car featured in the interactive mountain-pass drive on andriantam.com.",
     tags: ["Subaru WRX", "Track days", "Car scene"],
     href: "/play/photography-simulator",
     hrefLabel: "Drive it in the simulator",
@@ -327,6 +360,8 @@ export const NODES: GraphNode[] = [
     cluster: "road",
     kind: "skill",
     blurb: "From a borrowed DSLR to a Canon 500D, and film. Night skies and travel are the photos I take for myself.",
+    metaDescription:
+      "From a borrowed DSLR to a Canon 500D, 35mm and medium format film: personal night-sky and travel photography by Andrian Tam.",
     tags: ["Canon", "35mm and medium format film", "Night sky"],
     href: "/gallery",
     hrefLabel: "See the gallery",
@@ -338,6 +373,8 @@ export const NODES: GraphNode[] = [
     cluster: "road",
     kind: "skill",
     blurb: "The fuel behind the late-night builds, and an easy reason to talk. Coffee's on me.",
+    metaDescription:
+      "Coffee is the fuel behind late-night software builds and an easy reason to talk shop about engineering, AI, cars, or cameras. Coffee's on me.",
   },
   {
     id: "coding",
@@ -346,6 +383,8 @@ export const NODES: GraphNode[] = [
     cluster: "road",
     kind: "project",
     blurb: "Things I build for fun: Through the Wall, a webcam pose game, and this website, built with Astro and three.js.",
+    metaDescription:
+      "Side projects Andrian Tam builds for fun, including Through the Wall (a webcam pose game) and andriantam.com, built with Astro, TypeScript and three.js.",
     tags: ["Astro", "three.js", "TypeScript"],
     href: "/play/through-the-wall",
     hrefLabel: "Play Through the Wall",
@@ -361,6 +400,8 @@ export const NODES: GraphNode[] = [
     when: "Since 2010",
     blurb:
       "Photography and video from before the software focus: motorsport, events, weddings and products, with film and drone along the way. This is the record of that work.",
+    metaDescription:
+      "Previous photography and video work by Andrian Tam since 2010: motorsport, corporate events, weddings, products, 35mm film and drone coverage.",
     tags: ["Canon", "35mm and medium format film", "Drone"],
     href: "/portfolio",
     hrefLabel: "See the previous work",
@@ -382,6 +423,8 @@ export const NODES: GraphNode[] = [
     cluster: "lens",
     kind: "skill",
     blurb: "Gala dinners, conferences, launches and owners' gatherings for clients such as Solarvest, Scientex and MG.",
+    metaDescription:
+      "Event and corporate photography by Andrian Tam: gala dinners, conferences, launches and owners' gatherings for Solarvest, Scientex, MG and more.",
     href: "/portfolio",
     hrefLabel: "See the albums",
   },
@@ -402,6 +445,8 @@ export const NODES: GraphNode[] = [
     cluster: "lens",
     kind: "skill",
     blurb: "Product shoots for brands and jewellers, and food for restaurants.",
+    metaDescription:
+      "Commercial product photography for brands and jewellers alongside food and beverage shoots for restaurants, part of Andrian Tam's previous work.",
     href: "/portfolio",
     hrefLabel: "See the albums",
   },
@@ -412,6 +457,8 @@ export const NODES: GraphNode[] = [
     cluster: "lens",
     kind: "skill",
     blurb: "Event recaps, brand films and vertical reels, with gimbal, drone and helmet-camera footage.",
+    metaDescription:
+      "Event recaps, brand films and vertical reels by Andrian Tam, combining gimbal, drone and helmet-camera footage for automotive and corporate clients.",
     href: "/portfolio/videography",
     hrefLabel: "Watch the videos",
   },
@@ -445,6 +492,8 @@ export const NODES: GraphNode[] = [
     cluster: "lens",
     kind: "project",
     blurb: "Photo and video content for large brands, including Solarvest Group.",
+    metaDescription:
+      "Photo and video brand content produced through Toge-Lifestyle for large commercial clients, including vertical reels and event coverage for Solarvest.",
   },
 
   // ── Beginnings ──────────────────────────────────────────────────────────
@@ -456,6 +505,8 @@ export const NODES: GraphNode[] = [
     when: "2012 to 2015",
     blurb:
       "Universiti Malaysia Sarawak, B.Sc. Cognitive Science: AI, knowledge-base design and neural networks, with how people perceive and decide at its core. It connects to the AI work I do now. I also photographed many of the faculty's and university's events.",
+    metaDescription:
+      "B.Sc. Cognitive Science at Universiti Malaysia Sarawak (2012–2015): AI, neural networks, knowledge bases and human decision-making, plus campus photography.",
     tags: ["AI", "Neural networks", "Usability"],
   },
   {
@@ -466,6 +517,8 @@ export const NODES: GraphNode[] = [
     when: "2015",
     blurb:
       "An internship. I tested Samsung's business intelligence system against usability principles, gathered feedback from the people using it and recommended changes, and proposed sensory branding to lift sales in Samsung's retail stores.",
+    metaDescription:
+      "Usability internship at Samsung Electronics (2015): evaluated Samsung's BI system with real users and proposed sensory branding for Samsung retail stores.",
     tags: ["Usability testing", "Retail branding"],
   },
 ];

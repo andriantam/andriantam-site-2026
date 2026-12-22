@@ -1,5 +1,4 @@
 ---
-import { fitDescription } from "../../lib/meta";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import FlickrImg from "../../components/FlickrImg.astro";
@@ -21,6 +20,26 @@ const cats = album.categories.map((c) => CATEGORY_LABELS[c] ?? c);
 const when = album.taken ? new Date(album.taken.replace(" ", "T")) : null;
 const whenText = when ? when.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "";
 const intro = `${album.count} photos${whenText ? ` from ${whenText}` : ""}. ${cats.join(" and ")} photography by andriantam.`;
+// Build a complete, non-truncated 120-160 character meta description from full sentences (never sliced with an ellipsis).
+const albumMetaDescription = (() => {
+  const base = `${album.title}: ${intro}`;
+  if (base.length >= 120 && base.length <= 160) return base;
+  if (base.length < 120) {
+    const closers = [
+      "View the full album and browse more previous photography work by Andrian Tam.",
+      "Browse the full album and more of andriantam's previous work.",
+      "Browse more of andriantam's previous work.",
+      "See more previous work by Andrian Tam.",
+      "See more work on andriantam.com.",
+      "More albums on andriantam.com.",
+    ];
+    for (const closer of closers) {
+      const candidate = `${base} ${closer}`;
+      if (candidate.length >= 120 && candidate.length <= 160) return candidate;
+    }
+  }
+  return `${album.title}: ${album.count} photos${whenText ? ` from ${whenText}` : ""} by Andrian Tam. Browse the full photo gallery on andriantam.com.`;
+})();
 const altFor = (title: string, i: number) =>
   title && title !== album.title ? `${title}, ${album.title}` : `${album.title}, photo ${i + 1} of ${album.count}`;
 
@@ -54,7 +73,7 @@ const schema = [
 
 <Base
   title={`${album.title} photos`}
-  description={fitDescription(`${album.title}: ${intro}`, "Browse more of andriantam's previous work.")}
+  description={albumMetaDescription}
   image={album.cover ? photoUrl(album.cover, 1024) : undefined}
   imageAlt={album.title}
   schema={schema}
