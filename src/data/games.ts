@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import automotive from "../assets/photos/automotive-header.jpg";
 import wall from "../assets/photos/wall-header.jpg";
+import mountains from "../assets/photos/mountains.jpg";
 
 export interface Game {
   slug: string; // page is /play/<slug>
@@ -45,6 +46,20 @@ export const GAMES: Game[] = [
     status: "live",
     platforms: "Desktop and phone",
     added: "2026-11-17",
+  },
+  {
+    slug: "crop-factor",
+    title: "Crop Factor Converter",
+    tagline: "Turn any lens into its full frame, medium format or 35mm equivalent focal length.",
+    description:
+      "A free crop factor converter in the browser. Pick a camera from Canon, Sony, Nikon, Fujifilm and other brands, or a sensor size, enter a focal length, and convert it to 35mm full frame by default or to medium format and other sensors.",
+    kind: "App",
+    tags: ["Photography", "Lenses", "Calculator"],
+    image: mountains,
+    imageAlt: "A lone figure with a camera on a misty rock ridge",
+    status: "live",
+    platforms: "Desktop and phone",
+    added: "2026-12-16",
   },
 ];
 

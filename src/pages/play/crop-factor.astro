@@ -1,0 +1,434 @@
+---
+// Crop factor converter: pick a camera or sensor, enter a focal length, and get its equivalent on any format.
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { abs, breadcrumbSchema, PERSON_ID } from "../../lib/schema";
+import header from "../../assets/photos/mountains.jpg";
+import { FORMATS, BODIES, BRANDS, cropFactor, formatById, REFERENCE_DIAGONAL } from "../../data/crop-factors";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Play", path: "/play" },
+  { name: "Crop factor converter", path: "/play/crop-factor" },
+];
+
+const schema = [
+  breadcrumbSchema(crumbs),
+  {
+    "@type": "WebApplication",
+    name: "Crop factor converter",
+    alternateName: ["Full frame equivalent calculator", "35mm equivalent calculator"],
+    url: abs("/play/crop-factor"),
+    description:
+      "A free crop factor and full frame equivalent calculator. Pick a camera brand and body, or a sensor format, enter a focal length, and see the 35mm equivalent or the equivalent on medium format and other sensors.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    author: { "@id": PERSON_ID },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "MYR" },
+  },
+];
+
+const fmt = (n: number) => n.toFixed(2);
+const bodyOptions = BODIES.map((b, i) => ({ ...b, index: i }));
+const byBrand = BRANDS.map((brand) => {
+  const groups = new Map<string, string[]>();
+  for (const b of BODIES) {
+    if (b.brand !== brand) continue;
+    groups.set(b.format, [...(groups.get(b.format) ?? []), b.model]);
+  }
+  return { brand, groups: [...groups].map(([id, models]) => ({ f: formatById(id), models })) };
+});
+const sorted = [...FORMATS].sort((a, b) => cropFactor(a) - cropFactor(b));
+const DEFAULT_SOURCE = "fmt:aps_c";
+---
+
+<Base
+  image="/og/play.jpg"
+  imageAlt="A lone figure with a camera on a misty rock ridge"
+  title="Crop factor converter: full frame and medium format equivalents"
+  description="Free crop factor converter: pick a camera or sensor size, enter your focal length, and get 35mm full frame or medium format equivalents instantly."
+  schema={schema}
+>
+  <PageHero
+    image={header}
+    eyebrow="Play · Crop factor converter"
+    title="Crop factor converter"
+    intro="Find the full frame equivalent of any lens. Pick your camera or sensor, enter the focal length, and choose the format to convert to. It defaults to 35mm, and you can switch to medium format or any other sensor."
+    compact
+    crumbs={crumbs}
+  />
+
+  <section class="wrap calc-wrap" aria-label="Converter">
+    <form class="calc" data-calc onsubmit="return false">
+      <div class="fields">
+        <label class="field">
+          <span class="label">Focal length (mm)</span>
+          <input name="focal" type="number" min="0.1" max="5000" step="0.1" value="50" inputmode="decimal" required />
+        </label>
+
+        <label class="field wide">
+          <span class="label">Camera or sensor</span>
+          <select name="source" data-source>
+            <optgroup label="Sensor format">
+              {sorted.map((f) => (
+                <option value={`fmt:${f.id}`} selected={`fmt:${f.id}` === DEFAULT_SOURCE}>
+                  {f.name}
+                </option>
+              ))}
+            </optgroup>
+            {BRANDS.map((brand) => (
+              <optgroup label={brand}>
+                {bodyOptions
+                  .filter((b) => b.brand === brand)
+                  .map((b) => (
+                    <option value={`body:${b.index}`}>{b.brand} {b.model}</option>
+                  ))}
+              </optgroup>
+            ))}
+            <option value="custom">Custom crop factor</option>
+          </select>
+        </label>
+
+        <label class="field" data-custom hidden>
+          <span class="label">Crop factor</span>
+          <input name="custom" type="number" min="0.05" max="20" step="0.01" value="1.5" inputmode="decimal" />
+        </label>
+
+        <label class="field wide">
+          <span class="label">Convert to</span>
+          <select name="target" data-target>
+            {sorted.map((f) => (
+              <option value={f.id} selected={f.id === "ff"}>
+                {f.name}{f.id === "ff" ? " (default)" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="eq-label">Equivalent on <span data-target-name>full frame 35mm</span></p>
+        <p class="eq"><span data-eq>—</span><span class="unit"> mm</span></p>
+        <p class="summary" data-summary></p>
+
+        <dl class="stats">
+          <div>
+            <dt>Source crop factor</dt>
+            <dd data-cf-source>—</dd>
+          </div>
+          <div>
+            <dt>Target crop factor</dt>
+            <dd data-cf-target>1.00×</dd>
+          </div>
+          <div data-eq35-row>
+            <dt>35mm equivalent</dt>
+            <dd data-eq35>—</dd>
+          </div>
+        </dl>
+        <p class="error" data-error hidden>Enter a focal length above zero.</p>
+      </div>
+    </form>
+
+    <p class="note">
+      Equivalent focal length = focal length × source crop factor ÷ target crop factor. It matches the field of view and framing. It does not change depth of field, exposure or noise. Crop factor is the full frame diagonal (43.27 mm) divided by the sensor diagonal. Brands round it, for example a 23.5 × 15.6 mm APS-C sensor is 1.53× but is quoted as 1.5×.
+    </p>
+  </section>
+
+  <section class="wrap ref-wrap" aria-labelledby="formats-h">
+    <h2 id="formats-h">Crop factor by sensor format</h2>
+    <p class="lede">Each format is listed with its size, the crop factor computed from that size, and the factor the maker or industry quotes.</p>
+    <div class="table-scroll">
+      <table class="ref">
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">Size (mm)</th>
+            <th scope="col">Diagonal (mm)</th>
+            <th scope="col">Crop factor</th>
+            <th scope="col">Quoted as</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((f) => (
+            <tr>
+              <th scope="row">{f.name}</th>
+              <td>{f.w} × {f.h}</td>
+              <td>{Math.hypot(f.w, f.h).toFixed(1)}</td>
+              <td>{fmt(cropFactor(f))}×</td>
+              <td>{f.nominal !== undefined ? `${f.nominal}×` : "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Full frame diagonal: {REFERENCE_DIAGONAL.toFixed(2)} mm (36 × 24 mm).</p>
+  </section>
+
+  <section class="wrap ref-wrap" aria-labelledby="brands-h">
+    <h2 id="brands-h">Crop factors by brand</h2>
+    <p class="lede">Which sensor formats each brand uses, with the bodies listed under each format. Bodies are a sample, not every model ever made.</p>
+    <div class="brands">
+      {byBrand.map((b) => (
+        <div class="brand">
+          <h3>{b.brand}</h3>
+          <ul>
+            {b.groups.map((g) => (
+              <li>
+                <span class="cf">{fmt(cropFactor(g.f))}×</span>
+                <span class="fmt-name">{g.f.name}</span>
+                <span class="models">{g.models.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { BODIES, formatById, cropFactor } from "../../data/crop-factors";
+
+  const form = document.querySelector<HTMLFormElement>("[data-calc]");
+  if (form) {
+    const focal = form.elements.namedItem("focal") as HTMLInputElement;
+    const source = form.elements.namedItem("source") as HTMLSelectElement;
+    const custom = form.elements.namedItem("custom") as HTMLInputElement;
+    const target = form.elements.namedItem("target") as HTMLSelectElement;
+    const customField = form.querySelector<HTMLElement>("[data-custom]")!;
+    const $ = <T extends Element>(sel: string) => form.querySelector<T>(sel)!;
+    const out = {
+      eq: $<HTMLElement>("[data-eq]"),
+      targetName: $<HTMLElement>("[data-target-name]"),
+      cfSource: $<HTMLElement>("[data-cf-source]"),
+      cfTarget: $<HTMLElement>("[data-cf-target]"),
+      eq35: $<HTMLElement>("[data-eq35]"),
+      eq35Row: $<HTMLElement>("[data-eq35-row]"),
+      summary: $<HTMLElement>("[data-summary]"),
+      error: $<HTMLElement>("[data-error]"),
+    };
+
+    const sourceCf = (): { cf: number; name: string } => {
+      const v = source.value;
+      if (v === "custom") {
+        return { cf: Number(custom.value), name: `a ${custom.value}× crop` };
+      }
+      const [kind, id] = v.split(":");
+      if (kind === "fmt") {
+        const f = formatById(id);
+        return { cf: cropFactor(f), name: f.name };
+      }
+      const body = BODIES[Number(id)];
+      return { cf: cropFactor(formatById(body.format)), name: `${body.brand} ${body.model}` };
+    };
+
+    const show = (x: number) => (x >= 100 ? Math.round(x).toString() : x.toFixed(1));
+
+    const update = () => {
+      customField.hidden = source.value !== "custom";
+      const f = Number(focal.value);
+      const s = sourceCf();
+      const t = formatById(target.value);
+      const cfT = cropFactor(t);
+      const ok = Number.isFinite(f) && f > 0 && Number.isFinite(s.cf) && s.cf > 0;
+      out.error.hidden = ok;
+      if (!ok) {
+        out.eq.textContent = "—";
+        out.eq35.textContent = "—";
+        out.cfSource.textContent = "—";
+        out.summary.textContent = "";
+        return;
+      }
+      const eq = (f * s.cf) / cfT;
+      const eq35 = f * s.cf;
+      out.eq.textContent = show(eq);
+      out.targetName.textContent = t.name;
+      out.cfSource.textContent = `${s.cf.toFixed(2)}×`;
+      out.cfTarget.textContent = `${cfT.toFixed(2)}×`;
+      out.eq35.textContent = `${show(eq35)} mm`;
+      out.eq35Row.hidden = t.id === "ff";
+      out.summary.textContent = `${f} mm on ${s.name} matches ${show(eq)} mm on ${t.name}.`;
+    };
+
+    for (const el of [focal, source, custom, target]) {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    }
+    update();
+  }
+</script>
+
+<style>
+  .calc-wrap {
+    padding-block: 2.5rem 1rem;
+  }
+  .calc {
+    display: grid;
+    gap: 1.5rem;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field.wide {
+    grid-column: span 2;
+  }
+  .field[hidden] {
+    display: none;
+  }
+  .label {
+    font-size: 0.85rem;
+    color: var(--text-2);
+  }
+  input,
+  select {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.75rem;
+  }
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .result {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+  .eq-label {
+    margin: 0;
+    color: var(--text-2);
+  }
+  .eq {
+    margin: 0.25rem 0 0.5rem;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .unit {
+    font-size: 1.25rem;
+    color: var(--text-2);
+  }
+  .summary {
+    margin: 0 0 1rem;
+    color: var(--text);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+  .stats div[hidden] {
+    display: none;
+  }
+  .stats dt {
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+  .stats dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+  }
+  .error {
+    margin: 1rem 0 0;
+    color: var(--red);
+  }
+  .error[hidden] {
+    display: none;
+  }
+  .note,
+  .fine {
+    color: var(--text-3);
+    font-size: 0.9rem;
+    max-width: 70ch;
+  }
+  .note {
+    margin: 1.25rem 0 0;
+  }
+  .ref-wrap {
+    padding-block: 3rem 1rem;
+  }
+  .ref-wrap h2 {
+    margin-bottom: 0.25rem;
+  }
+  .lede {
+    color: var(--text-2);
+    margin-top: 0;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  table.ref {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  table.ref th,
+  table.ref td {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ref thead th {
+    color: var(--text-2);
+    font-weight: 600;
+    background: var(--ink-2);
+  }
+  table.ref tbody th {
+    font-weight: 500;
+  }
+  .brands {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .brand {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+  .brand h3 {
+    margin: 0 0 0.5rem;
+  }
+  .brand ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .brand li {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .cf {
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .fmt-name {
+    font-size: 0.9rem;
+  }
+  .models {
+    font-size: 0.82rem;
+    color: var(--text-3);
+  }
+</style>
