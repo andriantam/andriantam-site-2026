@@ -35,7 +35,7 @@ const schema = [
     "@type": "BlogPosting",
     "@id": abs(url) + "#article",
     headline: article.title,
-    description: article.excerpt,
+    description: article.metaDescription || article.excerpt,
     url: abs(url),
     mainEntityOfPage: abs(url),
     datePublished: article.published,
@@ -52,7 +52,7 @@ const schema = [
 
 <Base
   title={article.title}
-  description={article.excerpt}
+  description={article.metaDescription}
   image={article.image ? sizedBloggerImage(article.image, 1200) : undefined}
   imageAlt={article.title}
   type="article"

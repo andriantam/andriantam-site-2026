@@ -3,7 +3,6 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import { VIDEOS } from "../../data/content";
-import { fitDescription } from "../../lib/meta";
 import { abs, breadcrumbSchema, PERSON_ID } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -13,10 +12,7 @@ export function getStaticPaths() {
 const { video } = Astro.props;
 const path = `/videography/${video.id}`;
 const thumb = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
-const description =
-  video.client === "andriantam"
-    ? `${video.title}. A film by andriantam.`
-    : `${video.title}. A film by andriantam for ${video.client}.`;
+const description = video.description;
 
 const schema = [
   breadcrumbSchema([
@@ -38,7 +34,7 @@ const schema = [
 ];
 ---
 
-<Base title={video.title} description={fitDescription(description, "Watch the film and see more videography and reels by andriantam.")} image={thumb} imageAlt={video.title} type="website" schema={schema}>
+<Base title={video.title} description={description} image={thumb} imageAlt={video.title} type="website" schema={schema}>
   <PageHero
     eyebrow="Video"
     title={video.title}

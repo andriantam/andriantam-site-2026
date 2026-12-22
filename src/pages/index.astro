@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import Pass from "../components/Pass.astro";
+import { SITE } from "../config/site";
 ---
 
 <Base
+  description={SITE.metaDescription}
   minimalHeader
   footer={false}
   preload={[
