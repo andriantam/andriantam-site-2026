@@ -1,0 +1,414 @@
+---
+// Focal length comparer: one 24mm photo with up to four coloured boxes, each showing what a longer lens would frame, and the crops beside it.
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { abs, breadcrumbSchema, PERSON_ID } from "../../lib/schema";
+import header from "../../assets/photos/footer-bg.jpg";
+import photo from "../../assets/photos/travel-header.jpg";
+import { BASE_FOCAL, MAX_FOCAL, SLOTS, DEFAULT_ON, SLIDER_STEPS, zoomOf, sliderFromFocal, cropSizes } from "../../data/focal-lengths";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Tools", path: "/tools" },
+  { name: "Focal length comparer", path: "/tools/focal-length-comparer" },
+];
+
+const schema = [
+  breadcrumbSchema(crumbs),
+  {
+    "@type": "WebApplication",
+    name: "Focal length comparer",
+    alternateName: ["Focal length comparison tool", "Lens field of view comparison"],
+    url: abs("/tools/focal-length-comparer"),
+    description:
+      "A free focal length comparison tool. See up to four focal lengths from 24mm to 300mm as coloured boxes on one photo, with the framing each lens would give shown next to it.",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    author: { "@id": PERSON_ID },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "MYR" },
+  },
+];
+
+const widths = [640, 1280, 1920, 2560, 3840];
+const slots = SLOTS.map((s, i) => ({ ...s, n: i + 1, on: i < DEFAULT_ON, style: `--c:${s.color};--z:${zoomOf(s.focal)}` }));
+---
+
+<Base
+  image="/og/focal-length-comparer.jpg"
+  imageAlt="A lakeside village photo with coloured boxes marking the 35mm, 50mm, 85mm and 135mm framing"
+  title="Focal length comparer: see 24mm to 300mm on one photo"
+  description="Free focal length comparison tool: put up to four focal lengths on one 24mm photo as coloured boxes and see the framing each lens gives, side by side."
+  schema={schema}
+>
+  <PageHero
+    image={header}
+    eyebrow="Tools · Focal length comparer"
+    title="Focal length comparer"
+    intro={`See how much of a scene each lens takes in. The photo is the ${BASE_FOCAL}mm view, and every coloured box is a longer focal length from the same spot. Set up to four and compare the framing.`}
+    compact
+    crumbs={crumbs}
+  />
+
+  <section class="wrap tool" aria-label="Focal length comparer" data-comparer>
+    <figure class="scene">
+      <div class="frame">
+        <Image
+          src={photo}
+          alt="A lakeside village with a church spire, below snowy mountains"
+          widths={widths}
+          sizes="(min-width: 1240px) 640px, (min-width: 900px) 53vw, 100vw"
+          format="avif"
+          loading="eager"
+        />
+        {slots.map((s) => (
+          <div class:list={["box", `corner-${s.n}`, { wide: s.focal < 34 }]} style={s.style} data-box hidden={!s.on} aria-hidden="true">
+            <span class="tag" data-tag>{s.focal}mm</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>Whole photo: {BASE_FOCAL}mm</figcaption>
+    </figure>
+
+    <ul class="crops" aria-label="Focal lengths">
+      {slots.map((s) => (
+        <li class="card" style={s.style} data-card hidden={!s.on}>
+          <div class="crop">
+            <Image src={photo} alt="" widths={widths} sizes={cropSizes(s.focal)} format="avif" loading="lazy" />
+          </div>
+          <div class="controls">
+            <label class="mm">
+              <span class="sr-only">Focal length {s.n} in millimetres</span>
+              <input type="number" min={BASE_FOCAL} max={MAX_FOCAL} step="1" value={s.focal} inputmode="numeric" autocomplete="off" data-number />
+              <span aria-hidden="true">mm</span>
+            </label>
+            <button type="button" class="remove" aria-label={`Remove focal length ${s.n}`} data-remove>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+            </button>
+            <input
+              type="range"
+              min="0"
+              max={SLIDER_STEPS}
+              step="1"
+              value={sliderFromFocal(s.focal)}
+              aria-label={`Focal length ${s.n}`}
+              aria-valuetext={`${s.focal}mm`}
+              autocomplete="off"
+              data-slider
+            />
+          </div>
+        </li>
+      ))}
+      <li class="add-item" data-add-item>
+        <button type="button" class="add" data-add><span aria-hidden="true">+</span> Add focal length</button>
+      </li>
+    </ul>
+
+    <p class="note">
+      Focal lengths are full frame, from {BASE_FOCAL} to {MAX_FOCAL}mm. Double the focal length and you see half the width, so a 48mm box is half as wide as the {BASE_FOCAL}mm photo. Standing in the same spot, a longer lens frames the scene exactly like this crop. A real lens would keep more detail and blur the background more. Using a crop sensor? Get your full frame equivalent with the <a href="/tools/crop-factor">crop factor converter</a>.
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { BASE_FOCAL, MAX_FOCAL, COMMON_FOCALS, zoomOf, sliderFromFocal, focalFromSlider, cropSizes } from "../../data/focal-lengths";
+
+  const root = document.querySelector<HTMLElement>("[data-comparer]");
+  if (root) {
+    const boxes = [...root.querySelectorAll<HTMLElement>("[data-box]")];
+    const addItem = root.querySelector<HTMLElement>("[data-add-item]")!;
+    const addButton = root.querySelector<HTMLButtonElement>("[data-add]")!;
+
+    const slots = [...root.querySelectorAll<HTMLElement>("[data-card]")].map((card, i) => {
+      const box = boxes[i];
+      const tag = box.querySelector<HTMLElement>("[data-tag]")!;
+      const img = card.querySelector("img")!;
+      const number = card.querySelector<HTMLInputElement>("[data-number]")!;
+      const slider = card.querySelector<HTMLInputElement>("[data-slider]")!;
+      const remove = card.querySelector<HTMLButtonElement>("[data-remove]")!;
+      const slot = { card, box, number, slider, remove, focal: Number(number.value), set };
+      let sharpest = slot.focal;
+
+      function set(focal: number) {
+        slot.focal = focal;
+        const z = String(zoomOf(focal));
+        card.style.setProperty("--z", z);
+        box.style.setProperty("--z", z);
+        box.classList.toggle("wide", focal < 34); // no room outside the box for its tag
+        tag.textContent = `${focal}mm`;
+        slider.setAttribute("aria-valuetext", `${focal}mm`);
+        // Only ever ask for a bigger file, so zooming back out doesn't download a smaller one.
+        if (focal > sharpest) {
+          sharpest = focal;
+          img.sizes = cropSizes(focal);
+        }
+      }
+
+      slider.addEventListener("input", () => {
+        set(focalFromSlider(Number(slider.value)));
+        number.value = String(slot.focal);
+      });
+      // While typing, ignore anything out of range: "8" may be on its way to "85".
+      number.addEventListener("input", () => {
+        const mm = Math.round(Number(number.value));
+        if (mm < BASE_FOCAL || mm > MAX_FOCAL) return;
+        set(mm);
+        slider.value = String(sliderFromFocal(mm));
+      });
+      // Once they're done, clamp it, or put the last good value back if it's empty.
+      number.addEventListener("change", () => {
+        const mm = number.value === "" ? slot.focal : Math.round(Number(number.value));
+        set(Math.min(MAX_FOCAL, Math.max(BASE_FOCAL, mm)));
+        number.value = String(slot.focal);
+        slider.value = String(sliderFromFocal(slot.focal));
+      });
+      remove.addEventListener("click", () => {
+        card.hidden = box.hidden = true;
+        refresh();
+        addButton.focus({ preventScroll: true });
+      });
+      return slot;
+    });
+
+    const shown = () => slots.filter((s) => !s.card.hidden);
+
+    const refresh = () => {
+      const on = shown();
+      addItem.hidden = on.length === slots.length;
+      for (const s of on) s.remove.disabled = on.length === 1; // always leave one to look at
+    };
+
+    addButton.addEventListener("click", () => {
+      const slot = slots.find((s) => s.card.hidden);
+      if (!slot) return;
+      const used = shown().map((s) => s.focal);
+      // Keep the slot's own focal length unless another box already shows it.
+      const focal = used.includes(slot.focal) ? [35, 50, 85, 135, ...COMMON_FOCALS].find((f) => !used.includes(f))! : slot.focal;
+      slot.set(focal);
+      slot.number.value = String(focal);
+      slot.slider.value = String(sliderFromFocal(focal));
+      slot.card.hidden = slot.box.hidden = false;
+      refresh();
+      slot.slider.focus({ preventScroll: true });
+    });
+
+    refresh();
+  }
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .tool {
+    padding-block: 2.5rem 4rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .scene {
+    margin: 0;
+    min-width: 0;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+  .frame > :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+
+  /* --z is focal length / 24: the box is 1/z of the photo, centred. */
+  .box {
+    position: absolute;
+    inset: calc((1 - 1 / var(--z)) * 50%);
+    border: 2px solid var(--c);
+    box-shadow: 0 0 0 1px rgba(11, 10, 14, 0.55), inset 0 0 0 1px rgba(11, 10, 14, 0.55);
+    pointer-events: none;
+  }
+  /* Each box has its tag on a different corner, just outside, so tags don't cover the crop or each other. */
+  .tag {
+    position: absolute;
+    padding: 0.2rem 0.4rem;
+    background: var(--c);
+    color: var(--ink);
+    font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .corner-1 .tag {
+    right: 100%;
+    bottom: 100%;
+  }
+  .corner-2 .tag {
+    left: 100%;
+    bottom: 100%;
+  }
+  .corner-3 .tag {
+    left: 100%;
+    top: 100%;
+  }
+  .corner-4 .tag {
+    right: 100%;
+    top: 100%;
+  }
+  .corner-1.wide .tag {
+    inset: 0 auto auto 0;
+  }
+  .corner-2.wide .tag {
+    inset: 0 0 auto auto;
+  }
+  .corner-3.wide .tag {
+    inset: auto 0 0 auto;
+  }
+  .corner-4.wide .tag {
+    inset: auto auto 0 0;
+  }
+
+  .crops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .card {
+    background: var(--ink-2);
+    border: 2px solid var(--c);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .crop {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+  .crop > :global(img) {
+    position: absolute;
+    left: calc((1 - var(--z)) * 50%);
+    top: calc((1 - var(--z)) * 50%);
+    width: calc(var(--z) * 100%);
+    height: calc(var(--z) * 100%);
+    max-width: none;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+  .mm {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-2);
+    font-size: 0.9rem;
+  }
+  .mm input {
+    flex: 0 1 4.2rem;
+    min-width: 0;
+    width: 4.2rem;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+    appearance: textfield;
+  }
+  .mm input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  input[type="range"] {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+    height: 1.75rem;
+    margin: 0;
+    accent-color: var(--c);
+    cursor: pointer;
+  }
+  .remove {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: -0.4rem;
+    color: var(--text-2);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .remove:hover {
+    color: var(--text);
+    background: var(--ink-3);
+  }
+  .remove:disabled {
+    visibility: hidden;
+  }
+  .add-item {
+    display: flex;
+  }
+  .add {
+    width: 100%;
+    min-height: 7rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text-2);
+    background: transparent;
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .add span {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+  .add:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .note {
+    margin: 0.5rem 0 0;
+    max-width: 75ch;
+    font-size: 0.9rem;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 359px) {
+    /* room for three digits */
+    .controls {
+      padding-inline: 0.5rem;
+      column-gap: 0.1rem;
+    }
+    .mm input {
+      padding-inline: 0.3rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .tool {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+    .note {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

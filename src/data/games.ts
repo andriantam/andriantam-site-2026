@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import automotive from "../assets/photos/automotive-header.jpg";
 import wall from "../assets/photos/wall-header.jpg";
 import mountains from "../assets/photos/mountains.jpg";
+import village from "../assets/photos/travel-header.jpg";
 
 export interface Game {
   slug: string; // page is /tools/<slug>
@@ -60,6 +61,20 @@ export const GAMES: Game[] = [
     status: "live",
     platforms: "Desktop and phone",
     added: "2026-12-16",
+  },
+  {
+    slug: "focal-length-comparer",
+    title: "Focal Length Comparer",
+    tagline: "Put up to four focal lengths on one photo and see what each lens would frame.",
+    description:
+      "A free focal length comparison tool in the browser. Up to four focal lengths from 24mm to 300mm appear as coloured boxes on one photo, with the framing each lens would give shown next to it.",
+    kind: "App",
+    tags: ["Photography", "Lenses", "Field of view"],
+    image: village,
+    imageAlt: "A lakeside village with a church spire, below snowy mountains",
+    status: "live",
+    platforms: "Desktop and phone",
+    added: "2026-12-25",
   },
 ];
 
