@@ -53,6 +53,7 @@ ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 - [Tools, apps and games](${u("/tools")}): a grid of free tools, apps and games by andriantam that run in the browser
 - [Photography Simulator](${u("/tools/photography-simulator")}): a free 3D photography simulator game in the browser with seven lenses and physically based exposure, depth of field and motion blur
 - [Crop Factor Converter](${u("/tools/crop-factor")}): a free calculator that converts a prime focal length or a zoom range to its 35mm full frame, medium format or other sensor equivalent
+- [Focal Length Comparer](${u("/tools/focal-length-comparer")}): a free tool that shows up to four focal lengths, 24mm to 300mm, as coloured boxes on one photo with each lens's framing beside it
 - [Through the Wall](${u("/tools/through-the-wall")}): a free webcam game for one or two players: strike the pose to fit through a wall's person-shaped hole, with body tracking on-device
 
 ## Previous work albums
