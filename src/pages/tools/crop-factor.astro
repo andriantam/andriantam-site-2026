@@ -1,5 +1,5 @@
 ---
-// Crop factor converter: pick a camera or sensor, enter a focal length, and get its equivalent on any format.
+// Crop factor converter: pick a camera or sensor, enter a focal length or a zoom range, and get its equivalent on any format.
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import { abs, breadcrumbSchema, PERSON_ID } from "../../lib/schema";
@@ -8,8 +8,8 @@ import { FORMATS, BODIES, BRANDS, cropFactor, formatById, REFERENCE_DIAGONAL } f
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Play", path: "/play" },
-  { name: "Crop factor converter", path: "/play/crop-factor" },
+  { name: "Tools", path: "/tools" },
+  { name: "Crop factor converter", path: "/tools/crop-factor" },
 ];
 
 const schema = [
@@ -18,9 +18,9 @@ const schema = [
     "@type": "WebApplication",
     name: "Crop factor converter",
     alternateName: ["Full frame equivalent calculator", "35mm equivalent calculator"],
-    url: abs("/play/crop-factor"),
+    url: abs("/tools/crop-factor"),
     description:
-      "A free crop factor and full frame equivalent calculator. Pick a camera brand and body, or a sensor format, enter a focal length, and see the 35mm equivalent or the equivalent on medium format and other sensors.",
+      "A free crop factor and full frame equivalent calculator. Pick a camera brand and body, or a sensor format, enter a focal length or a zoom range, and see the 35mm equivalent or the equivalent on medium format and other sensors.",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     author: { "@id": PERSON_ID },
@@ -46,14 +46,14 @@ const DEFAULT_SOURCE = "fmt:aps_c";
   image="/og/play.jpg"
   imageAlt="A lone figure with a camera on a misty rock ridge"
   title="Crop factor converter: full frame and medium format equivalents"
-  description="Free crop factor converter: pick a camera or sensor size, enter your focal length, and get 35mm full frame or medium format equivalents instantly."
+  description="Free crop factor converter: pick a camera or sensor size, enter a focal length or zoom range, and get full frame or medium format equivalents."
   schema={schema}
 >
   <PageHero
     image={header}
-    eyebrow="Play · Crop factor converter"
+    eyebrow="Tools · Crop factor converter"
     title="Crop factor converter"
-    intro="Find the full frame equivalent of any lens. Pick your camera or sensor, enter the focal length, and choose the format to convert to. It defaults to 35mm, and you can switch to medium format or any other sensor."
+    intro="Find the full frame equivalent of any lens. Pick your camera or sensor, enter the focal length, and choose the format to convert to. For a zoom, fill in both ends, like 50 to 100. It defaults to 35mm, and you can switch to medium format or any other sensor."
     compact
     crumbs={crumbs}
   />
@@ -61,10 +61,17 @@ const DEFAULT_SOURCE = "fmt:aps_c";
   <section class="wrap calc-wrap" aria-label="Converter">
     <form class="calc" data-calc onsubmit="return false">
       <div class="fields">
-        <label class="field">
-          <span class="label">Focal length (mm)</span>
-          <input name="focal" type="number" min="0.1" max="5000" step="0.1" value="50" inputmode="decimal" required />
-        </label>
+        <div class="range">
+          <label class="field">
+            <span class="label">Focal length (mm)</span>
+            <input name="focal" type="number" min="0.1" max="5000" step="0.1" value="50" inputmode="decimal" required />
+          </label>
+          <span class="dash" aria-hidden="true">–</span>
+          <label class="field">
+            <span class="label">Zoom to (optional)</span>
+            <input name="zoom" type="number" min="0.1" max="5000" step="0.1" placeholder="e.g. 100" inputmode="decimal" />
+          </label>
+        </div>
 
         <label class="field wide">
           <span class="label">Camera or sensor</span>
@@ -130,7 +137,7 @@ const DEFAULT_SOURCE = "fmt:aps_c";
     </form>
 
     <p class="note">
-      Equivalent focal length = focal length × source crop factor ÷ target crop factor. It matches the field of view and framing. It does not change depth of field, exposure or noise. Crop factor is the full frame diagonal (43.27 mm) divided by the sensor diagonal. Brands round it, for example a 23.5 × 15.6 mm APS-C sensor is 1.53× but is quoted as 1.5×.
+      Equivalent focal length = focal length × source crop factor ÷ target crop factor. For a zoom, each end is converted the same way. It matches the field of view and framing. It does not change depth of field, exposure or noise. Crop factor is the full frame diagonal (43.27 mm) divided by the sensor diagonal. Brands round it, for example a 23.5 × 15.6 mm APS-C sensor is 1.53× but is quoted as 1.5×.
     </p>
   </section>
 
@@ -192,6 +199,7 @@ const DEFAULT_SOURCE = "fmt:aps_c";
   const form = document.querySelector<HTMLFormElement>("[data-calc]");
   if (form) {
     const focal = form.elements.namedItem("focal") as HTMLInputElement;
+    const zoom = form.elements.namedItem("zoom") as HTMLInputElement;
     const source = form.elements.namedItem("source") as HTMLSelectElement;
     const custom = form.elements.namedItem("custom") as HTMLInputElement;
     const target = form.elements.namedItem("target") as HTMLSelectElement;
@@ -222,15 +230,22 @@ const DEFAULT_SOURCE = "fmt:aps_c";
       return { cf: cropFactor(formatById(body.format)), name: `${body.brand} ${body.model}` };
     };
 
-    const show = (x: number) => (x >= 100 ? Math.round(x).toString() : x.toFixed(1));
+    const show = (x: number) => String(x >= 100 ? Math.round(x) : Math.round(x * 10) / 10);
+
+    // One focal length, or both ends of a zoom ("80–160"). Ends that come out the same are shown once.
+    const showRange = (xs: number[]) => [...new Set(xs.map(show))].join("–");
 
     const update = () => {
       customField.hidden = source.value !== "custom";
       const f = Number(focal.value);
+      // Left empty, the lens is a prime. A half-typed or invalid entry also reads as "", so check badInput too.
+      const isZoom = zoom.value !== "" || zoom.validity.badInput;
+      const z = Number(zoom.value);
+      const zoomOk = !isZoom || (Number.isFinite(z) && z > 0);
       const s = sourceCf();
       const t = formatById(target.value);
       const cfT = cropFactor(t);
-      const ok = Number.isFinite(f) && f > 0 && Number.isFinite(s.cf) && s.cf > 0;
+      const ok = Number.isFinite(f) && f > 0 && zoomOk && Number.isFinite(s.cf) && s.cf > 0;
       out.error.hidden = ok;
       if (!ok) {
         out.eq.textContent = "—";
@@ -239,18 +254,18 @@ const DEFAULT_SOURCE = "fmt:aps_c";
         out.summary.textContent = "";
         return;
       }
-      const eq = (f * s.cf) / cfT;
-      const eq35 = f * s.cf;
-      out.eq.textContent = show(eq);
+      const lens = isZoom && z !== f ? [Math.min(f, z), Math.max(f, z)] : [f];
+      const eq = showRange(lens.map((mm) => (mm * s.cf) / cfT));
+      out.eq.textContent = eq;
       out.targetName.textContent = t.name;
       out.cfSource.textContent = `${s.cf.toFixed(2)}×`;
       out.cfTarget.textContent = `${cfT.toFixed(2)}×`;
-      out.eq35.textContent = `${show(eq35)} mm`;
+      out.eq35.textContent = `${showRange(lens.map((mm) => mm * s.cf))} mm`;
       out.eq35Row.hidden = t.id === "ff";
-      out.summary.textContent = `${f} mm on ${s.name} matches ${show(eq)} mm on ${t.name}.`;
+      out.summary.textContent = `${lens.join("–")} mm on ${s.name} matches ${eq} mm on ${t.name}.`;
     };
 
-    for (const el of [focal, source, custom, target]) {
+    for (const el of [focal, zoom, source, custom, target]) {
       el.addEventListener("input", update);
       el.addEventListener("change", update);
     }
@@ -279,8 +294,23 @@ const DEFAULT_SOURCE = "fmt:aps_c";
     display: grid;
     gap: 0.4rem;
   }
+  .range {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.6rem;
+    align-items: end;
+  }
+  .dash {
+    padding-block: 0.7rem;
+    color: var(--text-3);
+  }
   .field.wide {
     grid-column: span 2;
+  }
+  @media (max-width: 520px) {
+    .field.wide {
+      grid-column: auto; /* one column here, so spanning two would add an empty one */
+    }
   }
   .field[hidden] {
     display: none;

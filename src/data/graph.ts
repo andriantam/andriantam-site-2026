@@ -337,8 +337,8 @@ export const NODES: GraphNode[] = [
     blurb:
       "Cars, cameras, coffee and code. The hobbies that feed the work, and the things I build for fun. The Photography Simulator and this website both started here.",
     links: ["engineering", "ai", "photography"],
-    href: "/play",
-    hrefLabel: "Play the games and apps",
+    href: "/tools",
+    hrefLabel: "See the tools, apps and games",
   },
   {
     id: "cars",
@@ -350,7 +350,7 @@ export const NODES: GraphNode[] = [
     metaDescription:
       "A blue Subaru WRX, Sepang track days and the car scene—the same car featured in the interactive mountain-pass drive on andriantam.com.",
     tags: ["Subaru WRX", "Track days", "Car scene"],
-    href: "/play/photography-simulator",
+    href: "/tools/photography-simulator",
     hrefLabel: "Drive it in the simulator",
   },
   {
@@ -386,7 +386,7 @@ export const NODES: GraphNode[] = [
     metaDescription:
       "Side projects Andrian Tam builds for fun, including Through the Wall (a webcam pose game) and andriantam.com, built with Astro, TypeScript and three.js.",
     tags: ["Astro", "three.js", "TypeScript"],
-    href: "/play/through-the-wall",
+    href: "/tools/through-the-wall",
     hrefLabel: "Play Through the Wall",
   },
 

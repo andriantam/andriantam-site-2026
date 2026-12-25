@@ -7,7 +7,7 @@ Static Astro site for Andrian Tam (andriantam): full-stack software engineer foc
 - **Previous work** (`/portfolio`): photography and video done before the software focus, with clients and testimonials on one page. **Gallery:** personal albums (Flickr categories personal, travel, astro, landscape, street, film).
 - **Previous work:** Flickr albums, fetched at build time. Web and software projects are supported but hidden (`FLAGS.showDevProjects`).
 - **Articles:** Blogger posts, fetched at build time, with AdSense on article pages only.
-- **Resume**, **Play** (`/play`, a grid of games and apps registered in `src/data/games.ts`; the **Photographer Simulator** is at `/play/photography-simulator`), `llms.txt`, RSS, a sitemap and 301s for every old URL.
+- **Resume**, **Tools** (`/tools`, a grid of tools, apps and games registered in `src/data/games.ts`; the **Photographer Simulator** is at `/tools/photography-simulator`), `llms.txt`, RSS, a sitemap and 301s for every old URL.
 
 ## Run it
 
@@ -64,7 +64,7 @@ Known categories: automotive, events, corporate, couple, products, food, and the
 
 Moving from DigitalOcean App Platform? Follow `docs/cloudflare-migration.md`.
 
-## Through the Wall (`/play/through-the-wall`)
+## Through the Wall (`/tools/through-the-wall`)
 
 A webcam game for one or two players: a wall with a person-shaped hole rushes at you and you strike the pose to fit through.
 Tracking is MediaPipe's pose landmarker, self-hosted (`public/pose/`: the lite model and its wasm, about 35 MB); the video never leaves the device.
@@ -77,9 +77,9 @@ Tracking is MediaPipe's pose landmarker, self-hosted (`public/pose/`: the lite m
 
 The judge compares the direction of each limb (not position or size) with the pose, with a tolerance per limb. A pass needs a high overall match and no limb badly wrong, held for 350 ms in the wall's last second.
 To add a pose, add a `pose(...)` line to `poses.ts`: angles are screen directions as the player sees themselves (0 right, 90 down, 270 up), left limbs first, right mirrored unless you pass `r`.
-`/play/through-the-wall?debug` exposes `window.__wall` (including `feed()` to inject fake bodies) for testing.
+`/tools/through-the-wall?debug` exposes `window.__wall` (including `feed()` to inject fake bodies) for testing.
 
-## Photographer Simulator (`/play/photography-simulator`)
+## Photographer Simulator (`/tools/photography-simulator`)
 
 A three.js scene in `src/scripts/sim/`:
 
@@ -106,4 +106,4 @@ node scripts/optimize-car.mjs ~/Downloads/subaru_wrx_sti/scene.gltf public/sim/c
 `world.ts` then scales it to 4.6 m, puts the wheels on the ground, switches the lamps off and tunes the paint and plastics
 (`tuneCarMaterial`). If `car.glb` is missing, a stand-in car built from primitives is used.
 
-`/play/photography-simulator?debug` exposes `window.__sim` for automated testing.
+`/tools/photography-simulator?debug` exposes `window.__sim` for automated testing.

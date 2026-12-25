@@ -1,5 +1,5 @@
 ---
-// Play: a grid of the games and apps I've built that you can try in the browser.
+// Tools: a grid of the tools, apps and games I've built that you can try in the browser.
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
@@ -9,15 +9,15 @@ import header from "../../assets/photos/automotive-header.jpg";
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Play", path: "/play" },
+  { name: "Tools", path: "/tools" },
 ];
 const live = GAMES.filter((g) => g.status === "live");
 const schema = [
   breadcrumbSchema(crumbs),
   {
     "@type": "CollectionPage",
-    name: "Play: games and apps by andriantam",
-    url: abs("/play"),
+    name: "Tools, apps and games by andriantam",
+    url: abs("/tools"),
     author: { "@id": PERSON_ID },
     mainEntity: {
       "@type": "ItemList",
@@ -28,20 +28,20 @@ const schema = [
 ---
 
 <Base image="/og/play.jpg" imageAlt="A car at a mountain pass at night, from the photography simulator"
-  title="Play: free browser games and apps"
-  description="Free games and apps by Andrian Tam that run in your browser, no install: a 3D photography simulator and more on the way."
+  title="Tools: free browser tools, apps and games"
+  description="Free tools and games by Andrian Tam that run in your browser, no install: a crop factor converter, a 3D photography simulator and a webcam game."
   schema={schema}
 >
   <PageHero
     image={header}
-    eyebrow="Play"
-    title="Games and apps"
+    eyebrow="Tools"
+    title="Tools, apps and games"
     intro="Things I've built for fun that you can try right in the browser. No install, no sign-up. Pick one."
     compact
     crumbs={crumbs}
   />
 
-  <section class="wrap games" aria-label="Games and apps">
+  <section class="wrap games" aria-label="Tools, apps and games">
     <ul class="grid">
       {
         GAMES.map((g) => {
@@ -69,7 +69,7 @@ const schema = [
         <div class="card more">
           <span class="body">
             <h2>More on the way</h2>
-            <p>New games and apps will land here as I build them.</p>
+            <p>New tools and games will land here as I build them.</p>
           </span>
         </div>
       </li>
