@@ -8,14 +8,14 @@ import { LENSES, TIMES } from "../../scripts/sim/data";
 const schema = [
   breadcrumbSchema([
     { name: "Home", path: "/" },
-    { name: "Play", path: "/play" },
-    { name: "Photography Simulator", path: "/play/photography-simulator" },
+    { name: "Tools", path: "/tools" },
+    { name: "Photography Simulator", path: "/tools/photography-simulator" },
   ]),
   {
     "@type": "VideoGame",
     name: "Photography Simulator",
     alternateName: ["Photographer Simulator", "Camera simulator"],
-    url: abs("/play/photography-simulator"),
+    url: abs("/tools/photography-simulator"),
     description:
       "A free, browser-based 3D photography simulator. Walk around a car at a mountain-pass lay-by, drive it into position, pick the time of day, choose from seven prime lenses, set shutter speed, aperture, ISO and flash, and take photos rendered with physically based exposure, depth of field and motion blur. Photos are kept in a gallery and can be exported as a PDF shoot guide.",
     genre: ["Simulation"],
@@ -35,11 +35,11 @@ const schema = [
 >
   <PageHero
     image={header}
-    eyebrow="Play · Photography simulator"
+    eyebrow="Tools · Photography simulator"
     title="Photography Simulator"
     intro="A free 3D photography simulator you play in the browser. A car you can drive into position, a mountain-pass lay-by from morning to night, and a camera bag with seven lenses. Every photo is rendered from the 3D scene with real exposure, depth of field and motion blur."
     compact
-    crumbs={[{ name: "Home", path: "/" }, { name: "Play", path: "/play" }, { name: "Photography Simulator", path: "/play/photography-simulator" }]}
+    crumbs={[{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }, { name: "Photography Simulator", path: "/tools/photography-simulator" }]}
   />
 
   <section class="wrap sim-wrap">

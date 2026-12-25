@@ -1,11 +1,11 @@
-// The registry behind /play. Add a game here and it appears in the grid; its page lives at src/pages/play/<slug>.astro.
+// The registry behind /tools. Add a game here and it appears in the grid; its page lives at src/pages/tools/<slug>.astro.
 import type { ImageMetadata } from "astro";
 import automotive from "../assets/photos/automotive-header.jpg";
 import wall from "../assets/photos/wall-header.jpg";
 import mountains from "../assets/photos/mountains.jpg";
 
 export interface Game {
-  slug: string; // page is /play/<slug>
+  slug: string; // page is /tools/<slug>
   title: string;
   tagline: string; // one line on the card
   description: string; // longer, for structured data and llms.txt
@@ -52,7 +52,7 @@ export const GAMES: Game[] = [
     title: "Crop Factor Converter",
     tagline: "Turn any lens into its full frame, medium format or 35mm equivalent focal length.",
     description:
-      "A free crop factor converter in the browser. Pick a camera from Canon, Sony, Nikon, Fujifilm and other brands, or a sensor size, enter a focal length, and convert it to 35mm full frame by default or to medium format and other sensors.",
+      "A free crop factor converter in the browser. Pick a camera from Canon, Sony, Nikon, Fujifilm and other brands, or a sensor size, enter a focal length or a zoom range, and convert it to 35mm full frame by default or to medium format and other sensors.",
     kind: "App",
     tags: ["Photography", "Lenses", "Calculator"],
     image: mountains,
@@ -64,4 +64,4 @@ export const GAMES: Game[] = [
 ];
 
 export const liveGames = () => GAMES.filter((g) => g.status === "live").sort((a, b) => b.added.localeCompare(a.added));
-export const gameUrl = (g: Game) => `/play/${g.slug}`;
+export const gameUrl = (g: Game) => `/tools/${g.slug}`;

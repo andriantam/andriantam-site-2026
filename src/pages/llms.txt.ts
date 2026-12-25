@@ -50,9 +50,10 @@ ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 - [Videography](${u("/portfolio/videography")})
 - [Resume](${u("/resume")})
 - [Articles](${u("/articles")})
-- [Play: games and apps](${u("/play")}): a grid of free games and apps by andriantam that run in the browser
-- [Photography Simulator](${u("/play/photography-simulator")}): a free 3D photography simulator game in the browser with seven lenses and physically based exposure, depth of field and motion blur
-- [Through the Wall](${u("/play/through-the-wall")}): a free webcam game for one or two players: strike the pose to fit through a wall's person-shaped hole, with body tracking on-device
+- [Tools, apps and games](${u("/tools")}): a grid of free tools, apps and games by andriantam that run in the browser
+- [Photography Simulator](${u("/tools/photography-simulator")}): a free 3D photography simulator game in the browser with seven lenses and physically based exposure, depth of field and motion blur
+- [Crop Factor Converter](${u("/tools/crop-factor")}): a free calculator that converts a prime focal length or a zoom range to its 35mm full frame, medium format or other sensor equivalent
+- [Through the Wall](${u("/tools/through-the-wall")}): a free webcam game for one or two players: strike the pose to fit through a wall's person-shaped hole, with body tracking on-device
 
 ## Previous work albums
 

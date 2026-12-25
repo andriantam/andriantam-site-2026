@@ -1,4 +1,4 @@
-// Sensor formats, crop factors and camera bodies for the crop factor converter at /play/crop-factor.
+// Sensor formats, crop factors and camera bodies for the crop factor converter at /tools/crop-factor.
 //
 // Crop factor = diagonal of a full-frame sensor / diagonal of the sensor in question.
 // Full frame is 36 x 24 mm, so its diagonal is 43.27 mm. Every crop factor here is computed from

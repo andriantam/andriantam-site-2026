@@ -27,6 +27,11 @@ function legacyRedirects() {
           "/article /articles 301",
           "/web-development /portfolio 301",
           "/photography /portfolio 301",
+          // /play became /tools in December 2026
+          "/play /tools 301",
+          "/play/photography-simulator /tools/photography-simulator 301",
+          "/play/through-the-wall /tools/through-the-wall 301",
+          "/play/crop-factor /tools/crop-factor 301",
         ];
         const hidden = new Set(JSON.parse(fs.readFileSync(path.resolve("src/data/hidden-articles.json"), "utf8")).titles);
         for (const a of read("articles")) {
@@ -34,7 +39,7 @@ function legacyRedirects() {
           else lines.push(`/article/${a.id} /articles/${a.slug} 301`);
         }
         for (const a of read("albums")) lines.push(`/portfolio/${a.id} /portfolio/${a.slug} 301`);
-        lines.push("/project/* /portfolio 301", "/journal/* /articles/:splat 301", "/article/* /articles 301");
+        lines.push("/project/* /portfolio 301", "/journal/* /articles/:splat 301", "/article/* /articles 301", "/play/* /tools/:splat 301");
         const out = new URL("_redirects", dir);
         fs.writeFileSync(out, lines.join("\n") + "\n");
         logger.info(`wrote ${lines.length - 1} redirects`);
@@ -159,7 +164,7 @@ function validateMetaDescriptions() {
 export default defineConfig({
   site: SITE,
   trailingSlash: "never",
-  // Folder-style output (play/index.html) so /play works on any static host, not only Cloudflare Pages.
+  // Folder-style output (tools/index.html) so /tools works on any static host, not only Cloudflare Pages.
   // Inline every stylesheet into the page. The two small CSS files were render-blocking requests (about 150 ms on
   // mobile in Lighthouse), and inlining them costs ~10 KB of HTML, so the first paint no longer waits for them.
   build: { format: "directory", inlineStylesheets: "always" },
