@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero.astro";
 import { abs, breadcrumbSchema, PERSON_ID } from "../../lib/schema";
 import header from "../../assets/photos/mountains.jpg";
 import { FORMATS, BODIES, BRANDS, cropFactor, formatById, REFERENCE_DIAGONAL } from "../../data/crop-factors";
+import { SPEED_BOOSTERS } from "../../data/speed-boosters";
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -39,7 +40,10 @@ const byBrand = BRANDS.map((brand) => {
   return { brand, groups: [...groups].map(([id, models]) => ({ f: formatById(id), models })) };
 });
 const sorted = [...FORMATS].sort((a, b) => cropFactor(a) - cropFactor(b));
-const DEFAULT_SOURCE = "fmt:aps_c";
+const DEFAULT_SOURCE = "fmt:aps_c_canon";
+const SB_BRANDS = [...new Set(SPEED_BOOSTERS.map((s) => s.brand))];
+const DEFAULT_BOOSTER = "metabones-ultra-ii-ef-e";
+const DEFAULT_MULT = SPEED_BOOSTERS.find((s) => s.id === DEFAULT_BOOSTER)!.multiplier;
 ---
 
 <Base
@@ -139,6 +143,72 @@ const DEFAULT_SOURCE = "fmt:aps_c";
     <p class="note">
       Equivalent focal length = focal length × source crop factor ÷ target crop factor. For a zoom, each end is converted the same way. It matches the field of view and framing. It does not change depth of field, exposure or noise. Crop factor is the full frame diagonal (43.27 mm) divided by the sensor diagonal. Brands round it, for example a 23.5 × 15.6 mm APS-C sensor is 1.53× but is quoted as 1.5×.
     </p>
+
+    <div class="calc sb" data-sb aria-labelledby="sb-h">
+      <div class="sb-head">
+        <h2 id="sb-h">Speed booster calculator</h2>
+        <p class="sb-lede">A speed booster is a focal reducer. It shortens the lens and adds about a stop of light. Pick an adapter to fill in its multiplier, or type your own.</p>
+      </div>
+
+      <div class="fields">
+        <label class="field">
+          <span class="label">Focal length (mm)</span>
+          <input name="sbFocal" type="number" min="0.1" max="5000" step="0.1" value="50" inputmode="decimal" required />
+        </label>
+        <label class="field">
+          <span class="label">Lens aperture (optional)</span>
+          <input name="sbF" type="number" min="0.5" max="64" step="0.1" placeholder="e.g. 1.8" inputmode="decimal" />
+        </label>
+
+        <label class="field wide">
+          <span class="label">Speed booster</span>
+          <select name="sbAdapter" data-sb-adapter>
+            <option value="custom">Manual multiplier</option>
+            {SB_BRANDS.map((brand) => (
+              <optgroup label={brand}>
+                {SPEED_BOOSTERS.filter((s) => s.brand === brand).map((s) => (
+                  <option value={s.id} selected={s.id === DEFAULT_BOOSTER}>{s.model}, {s.mounts}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="label">Multiplier</span>
+          <input name="sbMult" type="number" min="0.2" max="2" step="0.01" value={String(DEFAULT_MULT)} inputmode="decimal" />
+        </label>
+        <div class="field sb-sensor">
+          <span class="label">Sensor (from the converter above)</span>
+          <span class="sb-value" data-sb-sensor>—</span>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="eq-label">Equivalent on full frame 35mm with the booster</p>
+        <p class="eq"><span data-sb-eq>—</span><span class="unit"> mm</span></p>
+        <dl class="stats">
+          <div>
+            <dt>Focal length on sensor</dt>
+            <dd data-sb-focal>—</dd>
+          </div>
+          <div>
+            <dt>Effective crop factor</dt>
+            <dd data-sb-cf>—</dd>
+          </div>
+          <div>
+            <dt>Light gain</dt>
+            <dd data-sb-gain>—</dd>
+          </div>
+          <div>
+            <dt>Effective aperture</dt>
+            <dd data-sb-fnum>—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="fine sb-fine">The multiplier is the adapter's reduction ratio. Light gain is −2 × log₂(multiplier) stops, so 0.71× gives about one stop. Speed boosters are made for full frame lenses. The list is not every adapter made, so check the maker's page before buying.</p>
+    </div>
   </section>
 
   <section class="wrap ref-wrap" aria-labelledby="formats-h">
@@ -195,6 +265,7 @@ const DEFAULT_SOURCE = "fmt:aps_c";
 
 <script>
   import { BODIES, formatById, cropFactor } from "../../data/crop-factors";
+  import { SPEED_BOOSTERS } from "../../data/speed-boosters";
 
   const form = document.querySelector<HTMLFormElement>("[data-calc]");
   if (form) {
@@ -270,6 +341,65 @@ const DEFAULT_SOURCE = "fmt:aps_c";
       el.addEventListener("change", update);
     }
     update();
+
+    // Speed booster box. It takes its sensor from the converter above, so it has no sensor picker.
+    const sb = document.querySelector<HTMLElement>("[data-sb]");
+    if (sb) {
+      const sbFocal = sb.querySelector<HTMLInputElement>("[name=sbFocal]")!;
+      const sbF = sb.querySelector<HTMLInputElement>("[name=sbF]")!;
+      const sbAdapter = sb.querySelector<HTMLSelectElement>("[data-sb-adapter]")!;
+      const sbMult = sb.querySelector<HTMLInputElement>("[name=sbMult]")!;
+      const sbOut = {
+        sensor: sb.querySelector<HTMLElement>("[data-sb-sensor]")!,
+        eq: sb.querySelector<HTMLElement>("[data-sb-eq]")!,
+        focal: sb.querySelector<HTMLElement>("[data-sb-focal]")!,
+        cf: sb.querySelector<HTMLElement>("[data-sb-cf]")!,
+        gain: sb.querySelector<HTMLElement>("[data-sb-gain]")!,
+        fnum: sb.querySelector<HTMLElement>("[data-sb-fnum]")!,
+      };
+
+      // The booster shrinks the image circle by its multiplier, so the lens sees a sensor whose
+      // crop factor is the sensor's own crop factor times the multiplier.
+      const updateSb = () => {
+        const s = sourceCf();
+        const f = Number(sbFocal.value);
+        const m = Number(sbMult.value);
+        const n = Number(sbF.value);
+        const sensorOk = Number.isFinite(s.cf) && s.cf > 0;
+        sbOut.sensor.textContent = sensorOk ? `${s.name} (${s.cf.toFixed(2)}×)` : "—";
+        const ok = Number.isFinite(f) && f > 0 && Number.isFinite(m) && m > 0 && sensorOk;
+        if (!ok) {
+          for (const el of [sbOut.eq, sbOut.focal, sbOut.cf, sbOut.gain, sbOut.fnum]) el.textContent = "—";
+          return;
+        }
+        const cfEff = s.cf * m;
+        const stops = -2 * Math.log2(m);
+        const gain = Math.abs(stops).toFixed(1);
+        sbOut.eq.textContent = show(f * cfEff);
+        sbOut.focal.textContent = `${show(f * m)} mm`;
+        sbOut.cf.textContent = `${cfEff.toFixed(2)}×`;
+        sbOut.gain.textContent = `${stops >= 0 ? "+" : "−"}${gain} ${gain === "1.0" ? "stop" : "stops"}`;
+        sbOut.fnum.textContent = Number.isFinite(n) && n > 0 ? `f/${(n * m).toFixed(1)}` : "—";
+      };
+
+      // Picking an adapter fills in its multiplier. Typing a multiplier by hand turns the picker to manual.
+      sbAdapter.addEventListener("change", () => {
+        const b = SPEED_BOOSTERS.find((x) => x.id === sbAdapter.value);
+        if (b) sbMult.value = String(b.multiplier);
+        updateSb();
+      });
+      sbMult.addEventListener("input", () => {
+        sbAdapter.value = "custom";
+        updateSb();
+      });
+      for (const el of [sbFocal, sbF]) el.addEventListener("input", updateSb);
+      // The sensor follows the converter's own picker and custom crop factor.
+      for (const el of [source, custom]) {
+        el.addEventListener("input", updateSb);
+        el.addEventListener("change", updateSb);
+      }
+      updateSb();
+    }
   }
 </script>
 
@@ -460,5 +590,30 @@ const DEFAULT_SOURCE = "fmt:aps_c";
   .models {
     font-size: 0.82rem;
     color: var(--text-3);
+  }
+  .sb {
+    margin-top: 1.5rem;
+    gap: 1.25rem;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  }
+  .sb-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.2rem;
+  }
+  .sb-lede {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.92rem;
+  }
+  .sb .eq {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+  }
+  .sb-value {
+    display: block;
+    padding: 0.65rem 0;
+    font-weight: 600;
+  }
+  .sb-fine {
+    margin: 0;
   }
 </style>
